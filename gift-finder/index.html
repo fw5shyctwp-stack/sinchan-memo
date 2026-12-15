@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>딱! 3초 선물 추천소 — 상황별 선물·꿀템 큐레이션</title>
+<title>딱! 3초 선물 추천소</title>
 <meta name="description" content="누구에게·어떤 상황·예산, 딱 3가지만 고르면 센스 있는 선물 3개를 3초 만에 골라 드려요. 생일·집들이·크리스마스·답례·합격 응원까지 100가지 조합.">
 <meta name="theme-color" content="#FFF8EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="🎁 딱! 3초 선물 추천소">
 <meta property="og:description" content="누구에게·어떤 상황·예산만 고르면, 센스 있는 선물 3개를 3초 만에. 생일부터 집들이까지 100가지 조합.">
 <meta property="og:url" content="https://fw5shyctwp-stack.github.io/sinchan-memo/gift-finder/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://fw5shyctwp-stack.github.io/sinchan-memo/gift-finder/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="딱! 3초 선물 추천소 — 상황별 선물 큐레이션">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   /* ============ design tokens ============ */
   :root{
@@ -218,6 +223,15 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   body.no-dock .toast{bottom:calc(28px + var(--safe))}
 
+  /* ============ copy fallback ============ */
+  .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;background:rgba(24,33,61,.42);backdrop-filter:blur(3px);padding:16px 16px calc(16px + var(--safe))}
+  .modal__card{width:100%;max-width:520px;background:#fff;border-radius:22px;padding:20px 18px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:rise .25s ease both}
+  .modal__card h2{font-size:18px;font-weight:850;letter-spacing:-.04em}
+  .modal__hint{margin-top:6px;font-size:13.5px;color:var(--muted);font-weight:650;line-height:1.55}
+  .modal textarea{width:100%;margin-top:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:14px;line-height:1.6;color:var(--ink);background:#FFFDFA;resize:vertical;min-height:180px}
+  .modal__btns{margin-top:12px}
+  body.modal-open{overflow:hidden}
+
   /* ============ footer ============ */
   .foot{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px}
   .foot__in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px;color:#94897B;font-weight:650;line-height:1.6}
@@ -408,6 +422,15 @@
       <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
     </div>
     <button class="btn btn--primary btn--cta" id="cta" type="button" disabled>3초 추천 받기</button>
+  </div>
+</div>
+
+<div class="modal" id="copyModal" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+    <h2 id="copyTitle">복사할 내용</h2>
+    <p class="modal__hint">아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+    <textarea id="copyArea" readonly></textarea>
+    <div class="modal__btns"><button class="btn btn--primary btn--wide" type="button" id="copyClose">닫기</button></div>
   </div>
 </div>
 
@@ -2500,11 +2523,12 @@ function buildPool(){
   const { who, when, band } = state;
   const base = CATALOG.filter(it => it.who.includes(who) && it.when.includes(when));
   const strict = base.filter(it => bandOf(it.price) === band);
-  let pool = strict.slice();
-  let relaxed = false;
   const bi = BANDS.findIndex(b => b.key === band);
+  let pool = strict.slice().sort((a, b) => b.trend - a.trend);
+  let relaxed = false;
 
-  if (pool.length < 6){
+  // 예산대에 딱 맞는 선물이 3개 미만일 때만, 가까운 가격대로 보충
+  if (pool.length < 3){
     const near = base
       .filter(it => !pool.includes(it))
       .sort((a, b) => {
@@ -2522,11 +2546,10 @@ function buildPool(){
     const extra = CATALOG.filter(it => it.when.includes(when) && !pool.includes(it))
       .sort((a, b) => b.trend - a.trend).slice(0, 4);
     pool = pool.concat(extra);
-    relaxed = extra.length > 0;
+    relaxed = extra.length > 0 || relaxed;
   }
-  pool.sort((a, b) => b.trend - a.trend);
   state.pool = pool;
-  state.relaxed = relaxed && pool.some(it => bandOf(it.price) !== band);
+  state.relaxed = relaxed;
 }
 
 function batch(){
@@ -2719,9 +2742,27 @@ async function copyText(text, msg){
     let ok = false;
     try { ok = document.execCommand('copy'); } catch(err){}
     document.body.removeChild(ta);
-    toast(ok ? (msg || '복사했어요. 카톡에 붙여넣기 하세요 💌') : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+    if (ok){
+      toast(msg || '복사했어요. 카톡에 붙여넣기 하세요 💌');
+    } else {
+      showCopyFallback(text);
+    }
     return ok;
   }
+}
+
+function showCopyFallback(text){
+  const modal = $('#copyModal');
+  const area = $('#copyArea');
+  area.value = text;
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  setTimeout(() => { area.focus(); area.select(); area.scrollTop = 0; }, 60);
+}
+
+function closeCopyFallback(){
+  $('#copyModal').hidden = true;
+  document.body.classList.remove('modal-open');
 }
 
 async function shareOrCopy(text){
@@ -2905,6 +2946,11 @@ function bind(){
 
   // 전체 복사
   $('#copyAll').addEventListener('click', () => copyText(allText()));
+
+  // 복사 실패 시 시트
+  $('#copyClose').addEventListener('click', closeCopyFallback);
+  $('#copyModal').addEventListener('click', e => { if (e.target.id === 'copyModal') closeCopyFallback(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#copyModal').hidden) closeCopyFallback(); });
 
   // 카드/목록 공통 (찜·공유)
   document.addEventListener('click', e => {
