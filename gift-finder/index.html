@@ -288,7 +288,7 @@
 
 <header class="topbar">
   <div class="topbar__in">
-    <a class="brand" href="./" aria-label="딱! 3초 선물 추천소 홈">
+    <a class="brand" href="#main" aria-label="딱! 3초 선물 추천소 홈">
       <span class="brand__mark" aria-hidden="true">🎁</span>
       <span class="brand__txt"><small>GIFT CURATION</small>3초 선물 추천소</span>
     </a>
@@ -2727,6 +2727,10 @@ function toast(msg){
 }
 
 async function copyText(text, msg){
+  if (!navigator.clipboard || !window.isSecureContext){
+    showCopyFallback(text);
+    return false;
+  }
   try {
     await navigator.clipboard.writeText(text);
     toast(msg || '복사했어요. 카톡에 붙여넣기 하세요 💌');
