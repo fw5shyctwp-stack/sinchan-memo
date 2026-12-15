@@ -370,7 +370,7 @@
           </button>
           <button class="btn btn--soft btn--wide" id="copyAll" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H7a4 4 0 0 0-4 4v5.5A2.5 2.5 0 0 0 5.5 15"/></svg>
-            3개 모두 카톡으로 복사
+            3개 모두 카톡으로 보내기
           </button>
         </div>
 
@@ -2726,13 +2726,22 @@ function toast(msg){
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
+function clipboardWrite(text){
+  // 클립보드가 막힌 화면(앱 웹뷰·비보안 컨텍스트)에서는 응답이 없을 수 있어 0.9초 뒤 포기합니다.
+  return new Promise((resolve, reject) => {
+    if (!navigator.clipboard || !window.isSecureContext) return reject(new Error('clipboard-unavailable'));
+    let settled = false;
+    const timer = setTimeout(() => { if (!settled){ settled = true; reject(new Error('clipboard-timeout')); } }, 900);
+    navigator.clipboard.writeText(text).then(
+      () => { if (!settled){ settled = true; clearTimeout(timer); resolve(true); } },
+      err => { if (!settled){ settled = true; clearTimeout(timer); reject(err); } }
+    );
+  });
+}
+
 async function copyText(text, msg){
-  if (!navigator.clipboard || !window.isSecureContext){
-    showCopyFallback(text);
-    return false;
-  }
   try {
-    await navigator.clipboard.writeText(text);
+    await clipboardWrite(text);
     toast(msg || '복사했어요. 카톡에 붙여넣기 하세요 💌');
     return true;
   } catch(e){
@@ -2896,7 +2905,7 @@ function renderSaved(){
         </span>
       </div>
     </li>`).join('') + `</ol>
-    <div class="btns"><button class="btn btn--soft btn--wide" type="button" id="copySaved">찜한 선물 목록 복사</button></div>`;
+    <div class="btns"><button class="btn btn--soft btn--wide" type="button" id="copySaved">찜한 목록 카톡으로 보내기</button></div>`;
 }
 
 /* ============================ 이벤트 ============================ */
@@ -2948,8 +2957,8 @@ function bind(){
     window.scrollTo({ top, behavior: 'smooth' });
   });
 
-  // 전체 복사
-  $('#copyAll').addEventListener('click', () => copyText(allText()));
+  // 전체 보내기 (카톡 공유 시트 → 안 되면 복사)
+  $('#copyAll').addEventListener('click', () => shareOrCopy(allText()));
 
   // 복사 실패 시 시트
   $('#copyClose').addEventListener('click', closeCopyFallback);
@@ -2974,7 +2983,7 @@ function bind(){
       const text = ['🎁 내가 찜한 선물함', '',
         ...items.map((it, i) => `${i + 1}. ${it.name} — ${priceLabel(it)}`),
         '', '👉 ' + CONFIG.siteUrl].join('\n');
-      copyText(text);
+      shareOrCopy(text);
     }
   });
 }
