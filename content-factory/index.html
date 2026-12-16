@@ -419,9 +419,9 @@
   }
   html.modal-open, html.modal-open body{overflow:hidden}
 
-  /* 탭 5칸 */
-  .tabs{grid-template-columns:repeat(5,1fr);gap:5px;padding:0 10px 10px}
-  .tab{padding:8px 1px 7px;font-size:13.5px;letter-spacing:-.03em;min-height:54px}
+  /* 탭 6칸 */
+  .tabs{grid-template-columns:repeat(6,1fr);gap:4px;padding:0 8px 10px}
+  .tab{padding:8px 0 7px;font-size:12.5px;letter-spacing:-.04em;min-height:54px}
   .tab em{font-size:19px;line-height:1}
   .tab span{white-space:nowrap}
 
@@ -612,6 +612,131 @@
     .sheet{animation:none}
   }
 
+  /* ══════════ ⚽ 스포츠 탭 ══════════ */
+  :root{
+    --sp-ft:#2F9E44; --sp-vb:#1971C2; --sp-bk:#E8590C; --sp-bb:#9C36B5; --sp-lol:#0C8599;
+    --sp-ft-bg:rgba(47,158,68,.13); --sp-vb-bg:rgba(25,113,194,.13); --sp-bk-bg:rgba(232,89,12,.13);
+    --sp-bb-bg:rgba(156,54,181,.13); --sp-lol-bg:rgba(12,133,153,.13);
+  }
+  html[data-theme="dark"]{
+    --sp-ft:#69DB7C; --sp-vb:#74C0FC; --sp-bk:#FFA94D; --sp-bb:#DA77F2; --sp-lol:#3BC9DB;
+    --sp-ft-bg:rgba(105,219,124,.16); --sp-vb-bg:rgba(116,192,252,.16); --sp-bk-bg:rgba(255,169,77,.16);
+    --sp-bb-bg:rgba(218,119,242,.16); --sp-lol-bg:rgba(59,201,219,.16);
+  }
+  .sp-title{font-size:clamp(28px,8.6vw,42px)}
+  .sp-filters{display:flex;flex-wrap:wrap;gap:7px;margin:14px 2px 0}
+  .sp-chip{
+    display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:7px 13px;
+    border-radius:999px;border:1.5px solid var(--line);background:var(--panel);
+    font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink2);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sp-chip:active{transform:scale(.96)}
+  .sp-chip.on{background:var(--desk);border-color:var(--desk);color:#fff}
+  .sp-chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  .sp-chip b{font-family:var(--mono);font-size:12.5px;font-weight:800;opacity:.72}
+  .sp-hint{margin:9px 3px 0}
+  .sp-empty{padding:22px 14px;text-align:center;border:1.5px dashed var(--line);border-radius:16px;color:var(--ink2);font-weight:700;font-size:15.5px}
+
+  .sp-day{display:flex;align-items:baseline;gap:8px;margin:20px 2px 8px;min-width:0}
+  .sp-day b{font-family:var(--mono);font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .sp-day span{font-size:13.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+  .sp-day .cnt{margin-left:auto}
+  .sp-day .today{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:800;color:#fff;background:var(--coral);padding:1px 7px;border-radius:999px}
+  .sp-cards{display:grid;gap:10px}
+
+  .sp-card{
+    display:block;width:100%;text-align:left;padding:13px 14px 11px;border-radius:17px;
+    border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--shadow);
+    min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease;
+  }
+  .sp-card:hover{border-color:var(--ink2)}
+  .sp-card:active{transform:scale(.985)}
+  .sp-card:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  .sp-card.live{border-color:var(--coral)}
+  .sp-top{display:flex;align-items:center;gap:7px;min-width:0}
+  .sp-badge{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .sp-badge.ft{color:var(--sp-ft);background:var(--sp-ft-bg)}
+  .sp-badge.vb{color:var(--sp-vb);background:var(--sp-vb-bg)}
+  .sp-badge.bk{color:var(--sp-bk);background:var(--sp-bk-bg)}
+  .sp-badge.bb{color:var(--sp-bb);background:var(--sp-bb-bg)}
+  .sp-badge.lol{color:var(--sp-lol);background:var(--sp-lol-bg)}
+  .sp-lg{font-size:13px;font-weight:700;color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sp-time{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .sp-time.live{color:var(--coral)}
+  .sp-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:11px}
+  .sp-team{min-width:0}
+  .sp-team.away{text-align:right}
+  .sp-team b{display:block;font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
+  .sp-team small{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-top:2px;line-height:1.3}
+  .sp-vs{font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--ink2);padding:3px 6px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2)}
+  .sp-venue{margin-top:9px;font-size:13.5px;color:var(--ink2);font-weight:600;line-height:1.4}
+  .sp-pred{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+  .sp-pred-lbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+  .sp-pred-lbl b{color:var(--ink);font-weight:800;font-size:14.5px;text-align:right}
+  .sp-bar{height:8px;border-radius:5px;background:var(--panel2);border:1px solid var(--line2);margin-top:6px;overflow:hidden}
+  .sp-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--coral),var(--gold))}
+  .sp-bar.big{height:13px;border-radius:7px}
+  .sp-more{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:7px;font-size:13.5px;font-weight:800;color:var(--coral)}
+
+  /* 비시즌 종목 리포트 카드 */
+  .sp-status-card .sp-st-h{display:flex;align-items:center;gap:9px;margin-top:9px;min-width:0}
+  .sp-status-card .sp-st-ico{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;background:var(--panel2);border:1.5px solid var(--line)}
+  .sp-status-card .sp-st-t{min-width:0;flex:1 1 auto}
+  .sp-status-card .sp-st-t b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .sp-status-card .sp-st-t small{display:block;font-size:13.5px;color:var(--ink2);font-weight:700;margin-top:1px;line-height:1.35}
+  .sp-status-card .sp-st-brief{margin:9px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink2);font-weight:600}
+
+  /* 스포츠 분석 시트 */
+  .sp-ava-emoji{display:grid;place-items:center;width:100%;height:100%;font-size:46px;line-height:1}
+  .sp-sheet-meta{margin-top:2px;font-size:14.5px;color:var(--ink2);line-height:1.5;font-weight:600}
+  .sp-sheet-status{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:800;color:var(--coral);background:var(--live-bg);padding:4px 11px;border-radius:999px}
+  .sp-sheet-status.up{color:var(--ink2);background:var(--panel2);border:1px solid var(--line)}
+  .sp-teamgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .sp-tcard{padding:11px 11px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);min-width:0}
+  .sp-tcard.home{border-color:var(--coral)}
+  .sp-tcard .side{display:inline-block;font-size:11.5px;font-family:var(--mono);font-weight:800;letter-spacing:.05em;color:var(--coral);margin-bottom:3px}
+  .sp-tcard.away .side{color:var(--ink2)}
+  .sp-tcard b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
+  .sp-tcard .rec{display:block;font-size:13.5px;color:var(--ink2);font-weight:700;margin-top:3px;line-height:1.35}
+  .sp-form{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}
+  .sp-form i{font-style:normal;display:grid;place-items:center;width:25px;height:25px;border-radius:7px;font-size:12.5px;font-weight:800}
+  .sp-form i.w{background:var(--go-bg);color:var(--go-fg)}
+  .sp-form i.l{background:var(--live-bg);color:var(--live-fg)}
+  .sp-form-lbl{font-size:12px;color:var(--ink2);font-weight:700;margin-top:4px;display:block}
+  .sp-form-note{font-size:13.5px;color:var(--ink2);line-height:1.45;margin:8px 0 0}
+  .sp-ha{margin-top:9px;font-size:14.5px;line-height:1.55;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1.5px solid var(--line2);font-weight:600}
+  .sp-pickbox{padding:13px 13px 12px;border-radius:15px;border:1.5px solid var(--line);background:var(--panel2)}
+  .sp-pickrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .sp-pickrow b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .sp-pickrow span{font-family:var(--mono);font-size:23px;font-weight:800;letter-spacing:-.03em}
+  .sp-pickrow.lose b,.sp-pickrow.lose span{color:var(--ink2)}
+  .sp-pickrow.top span{color:var(--coral)}
+  .sp-pickbox .sp-bar{margin:8px 0}
+  .sp-ai{margin:11px 0 0;font-size:16px;font-weight:700;line-height:1.55}
+  .sp-st-rows{display:grid;gap:1px;background:var(--line);border:1.5px solid var(--line);border-radius:15px;overflow:hidden}
+  .sp-st-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:11px 12px;background:var(--panel)}
+  .sp-st-row span{font-size:13.5px;font-weight:800;color:var(--ink2)}
+  .sp-st-row b{font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+
+  @media (min-width:620px){
+    .sp-cards{grid-template-columns:1fr 1fr}
+    .sp-chip{font-size:15.5px}
+    .sp-team b{font-size:18px}
+  }
+
+  /* 우세 예측 스플릿 바 (왼쪽=홈, 오른쪽=원정) */
+  .sp-bar.sp-split{display:flex;padding:0;border:0;background:var(--line2)}
+  .sp-bar.sp-split i{border-radius:0;background:linear-gradient(90deg,var(--coral),var(--gold))}
+  .sp-bar.sp-split u{display:block;height:100%;background:var(--ink2);opacity:.42}
+
+  /* 사무실 바로가기 카드(버튼) 글자 왼쪽 정렬 */
+  .linkcard{text-align:left}
+
 </style>
 <style>
   #cfToast{
@@ -649,6 +774,7 @@
     <button class="tab" data-tab="ops" role="tab" aria-selected="false"><em>🎬</em><span>운영</span></button>
     <button class="tab" data-tab="money" role="tab" aria-selected="false"><em>💰</em><span>수익</span></button>
     <button class="tab" data-tab="market" role="tab" aria-selected="false"><em>📈</em><span>시황</span></button>
+    <button class="tab" data-tab="sports" role="tab" aria-selected="false"><em>⚽</em><span>스포츠</span></button>
     <button class="tab" data-tab="entry" role="tab" aria-selected="false"><em>🎁</em><span>응모</span></button>
   </nav>
 </header>
@@ -850,8 +976,18 @@
         <button class="btn wide" type="button" data-jump="ops">🎬 운영 탭 →</button>
         <button class="btn wide" type="button" data-jump="money">💰 수익 탭 →</button>
         <button class="btn wide" type="button" data-jump="market">📈 시황 탭 →</button>
+        <button class="btn wide" type="button" data-jump="sports">⚽ 스포츠 탭 →</button>
         <button class="btn wide" type="button" data-jump="entry">🎁 응모 탭 →</button>
       </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="en">SPORTS DESK</span><h2>⚽ 스포츠 분석</h2><span class="cnt">이번 주 29경기</span></div>
+      <button class="linkcard" type="button" data-jump="sports" aria-label="스포츠 탭으로 이동 — 이번 주 국내 스포츠 일정과 AI 전력 분석">
+        <span class="lc-ico" aria-hidden="true">⚽</span>
+        <span class="lc-t"><b>이번 주 국내 스포츠 일정 · AI 전력 분석</b><small>V-리그 12 · KBL 11 · WKBL 6 — 경기를 누르면 순위·최근 5경기·우세 예측 %가 열려요</small></span>
+        <span class="lc-go" aria-hidden="true">›</span>
+      </button>
     </section>
 
     <footer class="foot">
@@ -1338,6 +1474,39 @@
       <div class="hint">시세는 <b>12/16 국내 장 마감 · 12/15 미국 장 마감 기준</b>이에요. 장중에 바뀐 숫자는 다음 아침 브리핑에서 갱신돼요.</div>
       <a class="btn pri" href="prompt:최세빈 컴퍼니 대시보드 주식시황 칸 지금 시세로 업데이트해줘">지금 시세로 업데이트 →</a>
       <div class="stamp">자료 기준 2026-12-16 19:30 KST · 연합뉴스·뉴시스·헤럴드경제·머니투데이·한국거래소 교차 확인 · 12/16 국내 마감 · 12/15 미국 마감</div>
+    </footer>
+  </section>
+
+  <!-- ══════════ ⚽ 스포츠 ══════════ -->
+  <section class="panel" id="tab-sports">
+
+    <section class="desk">
+      <div class="desk-lbl"><s></s>SEBIN SPORTS DESK · 2026.12.16 ~ 12.22</div>
+      <h1 class="co-name sp-title">이번 주 국내 스포츠 <span aria-hidden="true">⚽</span></h1>
+      <p class="desk-meta">2026년 12월 16일(수) ~ 22일(화) · <b>29경기</b> + 비시즌 3종목<br>경기 카드를 누르면 <b>AI 전력 분석</b>이 열려요.</p>
+      <div class="desk-grid">
+        <div class="dbox"><span>배구 V-리그</span><b>12<small>경기</small></b></div>
+        <div class="dbox"><span>농구 KBL·WKBL</span><b>17<small>경기</small></b></div>
+        <div class="dbox"><span>비시즌 리포트</span><b>3<small>종목</small></b></div>
+      </div>
+    </section>
+
+    <div class="sp-filters" id="spFilters" role="group" aria-label="종목별 필터">
+      <button class="sp-chip on" type="button" data-sport="all" aria-pressed="true">전체</button>
+      <button class="sp-chip" type="button" data-sport="football" aria-pressed="false">⚽ 축구</button>
+      <button class="sp-chip" type="button" data-sport="volley" aria-pressed="false">🏐 배구</button>
+      <button class="sp-chip" type="button" data-sport="basket" aria-pressed="false">🏀 농구</button>
+      <button class="sp-chip" type="button" data-sport="baseball" aria-pressed="false">⚾ 야구</button>
+      <button class="sp-chip" type="button" data-sport="lol" aria-pressed="false">🎮 롤</button>
+    </div>
+    <p class="note sp-hint" id="spHint">전체 29경기 · 비시즌 리포트 3종목 — 종목 칩을 눌러 걸러 볼 수 있어요.</p>
+
+    <div id="spList" class="sp-list" aria-live="polite"></div>
+
+    <footer class="foot">
+      <div class="hint">경기 카드를 누르면 <b>양 팀 순위·최근 5경기·홈/원정 유불리·부상 변수·AI 우세 예측 %</b>가 담긴 분석 시트가 열려요. 우세 예측은 순위·최근 흐름·홈/원정·부상 변수를 종합한 <b>참고용 승부 예측</b>이며, 배당·구매·베팅을 권하지 않아요.</div>
+      <a class="btn pri wide" href="prompt:최세빈 컴퍼니 대시보드 스포츠 탭에서 이번 주 국내 경기 일정이랑 전력 분석 다시 정리해줘">일정·분석 다시 정리 →</a>
+      <div class="stamp">자료 기준 2026-12-16 19:34 KST · KOVO·kvolley(12/15 순위) · KBL·WKBL(12/15~16) · 연합뉴스·뉴스핌 프리뷰 · K리그 2026 최종(12/6·12/12) · KBO FA(12/16 19:34) · LCK 2027 로스터(12/9)</div>
     </footer>
   </section>
 
@@ -1974,6 +2143,1019 @@
   setInterval(markNextRuns, 60000);
 })();
 </script>
+<script>
+/* ⚽ 스포츠 탭 — 이번 주(2026-12-16 ~ 12-22) 국내 경기 일정 · 클릭 시 AI 전력 분석 시트 */
+(function(){
+  "use strict";
+
+  var META = {
+    football:{name:"축구", emoji:"⚽", cls:"ft"},
+    volley:{name:"배구", emoji:"🏐", cls:"vb"},
+    basket:{name:"농구", emoji:"🏀", cls:"bk"},
+    baseball:{name:"야구", emoji:"⚾", cls:"bb"},
+    lol:{name:"롤", emoji:"🎮", cls:"lol"}
+  };
+
+  /* 최근 5경기 문자열: 왼쪽이 최신, W=승 L=패 */
+  var GAMES = [
+    /* ───────── 12.16 (수) 오늘 ───────── */
+    {
+      kind:"match", id:"vb-m-16", sport:"volley", league:"V-리그 남자부", rnd:"2라운드",
+      day:"12.16", dow:"수", time:"19:00", venue:"부산강서체육관", live:true,
+      status:"12.16 19:00 · 2세트 진행 중 (19:34 기준)",
+      home:"OK저축은행", away:"KB손해보험",
+      hRank:"6위", hRec:"3승 8패 · 승점 12", aRank:"7위", aRec:"2승 9패 · 승점 6",
+      hForm:"LWLLW", aForm:"LLLWL",
+      hFormTxt:"12/13 대한항공 0-3 패, 12/9 삼성화재 3-2 승",
+      aFormTxt:"12/13 대한항공 0-3 패, 12/11 현대캐피탈 1-3 패",
+      ha:"OK저축은행 홈(부산). KB손해보험은 올 시즌 홈 6경기 전패지만 이번 경기는 원정(원정 2승 3패)이라 오히려 나을 수 있어요.",
+      pts:[
+        "OK저축은행 러셀: 경기당 26.0점(리그 2위), 12/9 삼성화재전 38점 — 서브 압박 1위(62)",
+        "KB손해보험 리베로 장지원: 리시브 효율 36.8%(2위), 경기당 리시브 26.5회 — OK의 강한 서브를 버틸 수 있을지",
+        "둘 다 하위권: OK는 디그·러닝 세트 최하위, KB는 서브 압박 최하위"
+      ],
+      vars:"OK는 외국인 러셀·페이즈 정상 가동. KB는 외국인 리누스 대신 영입한 아히와 아시아쿼터 보이가 12월부터 합류했지만 팀은 3연패. 양 팀 모두 큰 부상 이탈 보도는 없어요.",
+      pct:56,
+      ai:"OK저축은행 56 : KB손해보험 44. 홈과 러셀의 화력, 최근 흐름이 근소하게 OK 쪽이에요. 다만 두 팀 모두 약점이 뚜렷해 5세트까지 갈 가능성도 있어요.",
+      reasons:[
+        "OK는 리그 서브 압박 1위, KB는 리시브 장지원 의존도가 높음",
+        "KB는 최근 3연패·원정 2승 3패로 반등 재료가 약함",
+        "kvolley 경기 전 예측도 OK 54 : KB 46"
+      ],
+      src:"2026-12-15 KOVO 순위 · kvolley 주간 리포트(12/7~13) · 12/15 경기 결과"
+    },
+    {
+      kind:"match", id:"vb-w-16", sport:"volley", league:"V-리그 여자부", rnd:"2라운드",
+      day:"12.16", dow:"수", time:"19:00", venue:"대전충무체육관", live:true,
+      status:"12.16 19:00 · 2세트 진행 중 (19:34 기준)",
+      home:"정관장", away:"흥국생명",
+      hRank:"6위", hRec:"4승 7패 · 승점 11", aRank:"5위", aRec:"5승 6패 · 승점 14",
+      hForm:"WLLLL", aForm:"WLWWL",
+      hFormTxt:"12/13 GS칼텍스 3-1 승(5연패 탈출), 12/9 SOOP 1-3 패",
+      aFormTxt:"12/11 한국도로공사 3-2 승, 12/8 IBK 1-3 패",
+      ha:"정관장 홈 대전. 흥국생명은 상위 3팀(GS·IBK·도로공사) 상대 첫 승을 12/11 도로공사전에서 챙기며 반등한 원정팀이에요.",
+      pts:[
+        "정관장: 12/13 GS칼텍스전 서브에이스 11개·블로킹 15개로 분위기 반전, 박혜민 16점",
+        "흥국생명: 12/11 도로공사전 3-2 승, 정호영 공격 효율 34.4%, 자스티스 서브 0.31개",
+        "정관장은 서브 압박 1위지만 공격 효율·리시브 최하위 — 첫 패스가 승부처"
+      ],
+      vars:"정관장은 5연패 끝에 GS칼텍스를 잡고 반등. 흥국생명은 12/8 IBK 패배 후 12/11 도로공사전 승리. 양 팀 모두 큰 부상 결장 보도는 없어요.",
+      pct:45,
+      ai:"정관장 45 : 흥국생명 55. 흥국생명이 순위·최근 흐름에서 조금 앞서지만, 정관장의 홈 서브가 살아나면 접전이 돼요.",
+      reasons:[
+        "흥국생명이 승점·최근 흐름 미세 우위 (최근 5경기 3승 2패 vs 정관장 1승 4패)",
+        "정관장 리시브 효율 35(최하위) — 흥국 서브에 흔들릴 위험",
+        "kvolley 경기 전 예측: 정관장 42 : 흥국생명 58"
+      ],
+      src:"2026-12-15 KOVO 순위 · kvolley 주간 리포트 · 연합뉴스 12/14"
+    },
+    {
+      kind:"match", id:"bk-m-16", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.16", dow:"수", time:"19:00", venue:"부산사직체육관", live:true,
+      status:"12.16 19:00 · 2쿼터 진행 중 (19:34 기준)",
+      home:"부산 KCC", away:"안양 정관장",
+      hRank:"8위", hRec:"9승 12패", aRank:"1위", aRec:"15승 6패",
+      hForm:"LLWWL", aForm:"LWWWL",
+      hFormTxt:"12/13 가스공사 79-100 패, 12/9 삼성 86-78 승",
+      aFormTxt:"12/13 SK 64-69 패, 12/12 소노 81-76 승",
+      ha:"KCC 홈 5승5패 · 정관장 원정 6승4패. 정관장은 올 시즌 KCC 상대 2승 0패로 앞서요.",
+      pts:[
+        "정관장: 변준형(11.6점·5.7어시) 무릎 부상 복귀, 데이본 리드 12.6점·라숀 토마스 13.2점",
+        "KCC: 루이스 킹 20.1점·숀 롱 18.2점(12.6리바운드)·허훈 16.0점 8.2어시 — 득점력은 상위권",
+        "KCC는 최근 2연패·리그 8위, 정관장은 1위 — 맞대결 2승 0패"
+      ],
+      vars:"정관장은 외국인 1옵션 존 무니가 무릎 부상으로 시즌 아웃돼 데이본 리드·라숀 토마스 체제. 변준형은 12/12 소노전 13점 7어시로 복귀. KCC는 부상 없음. 최준용·송교창 이탈로 지난 시즌 전력과 달라요.",
+      pct:44,
+      ai:"KCC 44 : 정관장 56. 선두 정관장이 맞대결 우위까지 쥐고 있어 우세해요. 다만 KCC 홈 화력이 좋아 초반 접전은 가능해요.",
+      reasons:[
+        "정관장이 올 시즌 KCC 상대 2승 0패",
+        "정관장 1위·원정 6승4패 vs KCC 홈 5승5패",
+        "KCC 최근 2연패, 정관장은 12/13 SK전 5점 차 패배로 반등 심리"
+      ],
+      src:"2026-12-16 19:34 KBL·Daum 순위 · 12/15까지 경기 결과 · 데일리IL 부상 현황"
+    },
+    {
+      kind:"match", id:"wb-16", sport:"basket", league:"WKBL 여자프로농구", rnd:"정규리그",
+      day:"12.16", dow:"수", time:"19:00", venue:"아산이순신체육관", live:true,
+      status:"12.16 19:00 · 2쿼터 진행 중 (19:34 기준)",
+      home:"아산 우리은행", away:"인천 신한은행",
+      hRank:"5위", hRec:"6승 6패", aRank:"1위", aRec:"7승 5패",
+      hForm:"WLWWL", aForm:"LLWLW",
+      hFormTxt:"12/12 하나은행 63-54 승, 12/7 KB 62-77 패",
+      aFormTxt:"12/12 BNK 64-71 패, 12/6 삼성생명 69-73 패",
+      ha:"우리은행 홈 아산. 올 시즌 맞대결 1승 1패 — 11/4 신한 65-58 승, 11/30 우리은행 78-51 대승.",
+      pts:[
+        "우리은행 김단비 16.9점 9.0리바운드 3.7어시 + 강이슬(11/30 신한전 29점·3점 4개), 카타야마 나나",
+        "신한은행 노구치 사쿠라 14.0점 9.7리바운드·김지영 12.2점 6.8어시·홍유순 10.8점 7.8리바운드",
+        "신한은행은 최근 5경기 1승 4패, 평균 64.4득점·70.4실점으로 공수 모두 하락"
+      ],
+      vars:"신한은행에 신인 1순위 아시아쿼터 가네다 마나가 합류해 외곽 옵션이 늘었어요. 노구치 사쿠라 몸상태가 관건. 우리은행은 김단비·강이슬 건강, 직전 하나전에서 진안을 4득점으로 묶었어요.",
+      pct:55,
+      ai:"우리은행 55 : 신한은행 45. 최근 흐름(우리은행 최근 4경기 3승 1패 vs 신한 최근 5경기 1승 4패)과 홈 이점이 우리은행 쪽이에요.",
+      reasons:[
+        "우리은행 최근 4경기 평균 70.0득점·실점 60.0으로 공수 균형 회복",
+        "신한은행 최근 5경기 1승 4패, 11/30 맞대결에서 51점·야투 20.4%로 완패",
+        "신한은행 가네다 합류는 변수지만 김단비 더블더블 페이스를 막기엔 역부족"
+      ],
+      src:"2026-12-15 WKBL 순위 · 뉴스핌 12/16 AI프리뷰"
+    },
+
+    /* ───────── 12.17 (목) ───────── */
+    {
+      kind:"match", id:"vb-m-17", sport:"volley", league:"V-리그 남자부", rnd:"2라운드",
+      day:"12.17", dow:"목", time:"19:00", venue:"대전충무체육관", live:false,
+      home:"삼성화재", away:"대한항공",
+      hRank:"3위", hRec:"7승 4패 · 승점 20", aRank:"4위", aRec:"6승 5패 · 승점 18",
+      hForm:"WLWWW", aForm:"WWLLW",
+      hFormTxt:"12/12 한국전력 3-2 승, 12/9 OK 2-3 패",
+      aFormTxt:"12/13 OK 3-0 승, 12/10 우리카드 3-0 승",
+      ha:"삼성화재 홈 대전. 1라운드 맞대결은 삼성화재가 3-1 승. 대한항공은 승점 2점 차 4위라 이기면 3위로 올라서요.",
+      pts:[
+        "삼성화재 호키: 경기당 27.7점(1위), 왕빈 서브에이스 0.55개(1위), 리베로 강승일 리시브 40.2%(1위)",
+        "대한항공: 정지석 결장 속 케트진스키 아포짓 전환, 임재영·정한용 분산, 최준혁 블로킹 2.0개",
+        "삼성화재 11월 5연승·리시브 1위, 대한항공은 kvolley랭킹 남자부 상승폭 1위(+18)"
+      ],
+      vars:"대한항공 정지석(허리 통증)이 빠진 4경기에서 2연패 뒤 2연승, 이번에도 결장 전망. 삼성화재는 특별한 부상 변수 없음. 감독 틸리카이넨·세터 유광우·리베로 강승일이 모두 대한항공 출신이에요.",
+      pct:55,
+      ai:"삼성화재 55 : 대한항공 45. 홈과 호키·왕빈 쌍포의 화력이 조금 앞서요. 정지석 없이도 2연속 3-0 승리를 낸 대한항공의 기세가 만만치 않아 접전이에요.",
+      reasons:[
+        "삼성화재 1라운드 3-1 승리 + 홈 대전",
+        "호키 27.7점·왕빈 서브 1위 vs 대한항공 정지석 결장",
+        "대한항공 최근 2경기 3-0 승 — 수비 조직력 상승"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트 · 서울신문 12/16 · 연합뉴스 12/14"
+    },
+    {
+      kind:"match", id:"vb-w-17", sport:"volley", league:"V-리그 여자부", rnd:"2라운드",
+      day:"12.17", dow:"목", time:"19:00", venue:"숲 스타디움(광주)", live:false,
+      home:"SOOP", away:"GS칼텍스",
+      hRank:"7위", hRec:"2승 9패 · 승점 7", aRank:"2위", aRec:"8승 3패 · 승점 23",
+      hForm:"LWLWL", aForm:"LLWWW",
+      hFormTxt:"12/12 IBK 1-3 패, 12/9 정관장 3-1 승",
+      aFormTxt:"12/13 정관장 1-3 패, 12/10 현대건설 0-3 패",
+      ha:"SOOP 홈 숲 스타디움. 12/9 SOOP이 정관장 원정에서 3-1로 이겨 시즌 2승째를 챙겼어요. GS칼텍스는 7연승 뒤 2연패.",
+      pts:[
+        "SOOP: 오드리아나 16.5점, 이즈쉬에 공격 효율 45.4%(1위)·블로킹 4.5개",
+        "GS칼텍스: 실바 22.9점, 오세연 블로킹 0.93개(1위), 공격 효율·블로킹 1위",
+        "GS칼텍스는 10일 현대건설 0-3, 13일 정관장 1-3 — 2연패로 흔들림"
+      ],
+      vars:"GS칼텍스 특별한 부상 보도 없음. SOOP도 주축 이즈쉬에·오드리아나 출전. GS는 리시브 효율이 무너지면 약점(디그 36, 리그 최하위)이 드러나요.",
+      pct:25,
+      ai:"SOOP 25 : GS칼텍스 75. 1위 경쟁 중인 GS칼텍스가 전력상 크게 우세해요. 다만 최근 2연패로 흔들리는 리시브가 변수예요.",
+      reasons:[
+        "GS칼텍스 8승 3패·승점 23 vs SOOP 2승 9패·승점 7",
+        "GS 공격·블로킹 리그 1위, SOOP은 최하위",
+        "GS 12/13 정관장전 리시브 효율 8.9%로 무너짐 — 첫 패스 회복 여부"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트 · 연합뉴스 12/14"
+    },
+    {
+      kind:"match", id:"bk-17", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.17", dow:"목", time:"19:00", venue:"울산동천체육관", live:false,
+      home:"울산 현대모비스", away:"원주 DB",
+      hRank:"10위", hRec:"5승 15패", aRank:"6위", aRec:"10승 10패",
+      hForm:"WLLLL", aForm:"WLWLL",
+      hFormTxt:"12/13 수원 KT 96-88 승, 12/12 LG 81-94 패",
+      aFormTxt:"12/12 삼성 92-73 승, 12/10 가스공사 81-86 패",
+      ha:"현대모비스 홈 3승7패(홈에서 약함) vs DB 원정 5승6패. 올 시즌 맞대결 1승 1패 — 10/12 울산 99-89, 12/6 원주 79-74 DB.",
+      pts:[
+        "DB: 엘런슨 25.1점 9.6리바운드, 레이션 해먼즈 19.5점 8.7리바운드, 알바노 18.1점 7.3어시",
+        "현대모비스: 스펠맨 23.7점(3점 45.8%), 베즐리 21.3점 8.9리바운드, 이우석 13.3점",
+        "DB 리바운드 35.4 vs 현대모비스 32.5, 득점 87.1 vs 81.3"
+      ],
+      vars:"현대모비스 게이지 프림(무릎) 결장, 베즐리·이우석은 12/12 복귀. DB는 엘런슨 복귀 후 정상 가동, 해먼즈·알바노 건강해요.",
+      pct:37,
+      ai:"현대모비스 37 : DB 63. 10위 현대모비스가 13일 KT전 96점으로 반등했지만, DB의 골밑·리바운드 우위가 뚜렷해요.",
+      reasons:[
+        "DB가 득점·리바운드 모두 우위 (87.1 vs 81.3, 35.4 vs 32.5)",
+        "현대모비스 홈 3승7패, 최근 5경기 1승 4패",
+        "Scorebase 모델도 DB 65%"
+      ],
+      src:"KBL 12/15 순위 · Scorebase 12/17 프리뷰 · teamkeys 12/17"
+    },
+
+    /* ───────── 12.18 (금) ───────── */
+    {
+      kind:"match", id:"vb-m-18", sport:"volley", league:"V-리그 남자부", rnd:"2라운드 마지막",
+      day:"12.18", dow:"금", time:"19:00", venue:"수원체육관", live:false,
+      home:"한국전력", away:"우리카드",
+      hRank:"2위", hRec:"7승 4패 · 승점 21", aRank:"5위", aRec:"6승 5패 · 승점 17",
+      hForm:"LWWLL", aForm:"WLWWL",
+      hFormTxt:"12/12 삼성화재 2-3 패, 12/8 KB 3-2 승",
+      aFormTxt:"12/15 현대캐피탈 3-1 승, 12/10 대한항공 0-3 패",
+      ha:"한국전력 홈 수원. 1라운드 원정에서 우리카드에 0-3 완패 → 홈 설욕전. 우리카드는 12/15 선두 현대캐피탈 원정 승리로 기세가 올랐어요.",
+      pts:[
+        "한국전력: 쇼 23.8점·공격 효율 42.8%, 우스만 28.0점, 진지위 블로킹 3.5개 — 디그·러닝 세트 1위",
+        "우리카드: 새 외국인 비예나(12/1 32점, 12/5 39점) + 마틴 블로킹, 12/15 현대캐피탈전 승리",
+        "한국전력 리시브 효율 31(최하위) — 우리카드 서브가 열쇠"
+      ],
+      vars:"우리카드는 아라우조 부상 이탈 후 비예나 체제로 전환. 한국전력은 특별한 결장 없음. 우리카드는 12/15 승리 후 3일 휴식.",
+      pct:52,
+      ai:"한국전력 52 : 우리카드 48. 홈 이점과 1라운드 0-3 패배 설욕 의지가 근소하게 앞서요. 우리카드의 비예나 화력이 터지면 뒤집힐 수 있어요.",
+      reasons:[
+        "한국전력 홈 수원 · 1라운드 0-3 완패 설욕전",
+        "한국전력 2위(승점 21) vs 우리카드 5위(승점 17)",
+        "우리카드 비예나 39점·12/15 현대캐피탈전 승리 상승세"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트 · 연합뉴스 12/14"
+    },
+    {
+      kind:"match", id:"vb-w-18", sport:"volley", league:"V-리그 여자부", rnd:"2라운드 마지막",
+      day:"12.18", dow:"금", time:"19:00", venue:"화성종합실내체육관", live:false,
+      home:"IBK기업은행", away:"현대건설",
+      hRank:"3위", hRec:"7승 4패 · 승점 22", aRank:"4위", aRec:"5승 6패 · 승점 15",
+      hForm:"WWLWL", aForm:"LWWLW",
+      hFormTxt:"12/12 SOOP 3-1 승, 12/8 흥국생명 3-1 승",
+      aFormTxt:"12/15 도로공사 1-3 패, 12/10 GS칼텍스 3-0 승",
+      ha:"IBK 홈 화성. 1라운드에서 IBK가 3-0 완승. IBK는 2연승, 현대건설은 12/15 도로공사전 패로 2연승이 끝났어요.",
+      pts:[
+        "IBK: 빅토리아 23.5점(1위)·이주아 13점·블로킹 3.0개, 디그·러닝 세트 1위, 피타고라스 승률 69.9%(1위)",
+        "현대건설: 양효진 은퇴 후 김다인·김사랑 세터진 + 외국인 조던·메가, 12/10 GS 3-0 승",
+        "IBK 최근 2경기 모두 3-1 승, 현대건설은 GS·정관장에 3-0 승 후 도로공사에 패"
+      ],
+      vars:"IBK 특별한 부상 없음. 현대건설은 12/15 패배 후 3일 휴식, 양효진 은퇴로 중앙 높이가 약해진 상태예요.",
+      pct:60,
+      ai:"IBK기업은행 60 : 현대건설 40. 1라운드 3-0 완승, 피타고라스 승률 1위·홈 이점으로 IBK가 우세해요.",
+      reasons:[
+        "IBK 1라운드 3-0 완승, 시즌 전적 7승 4패 vs 5승 6패",
+        "빅토리아 23.5점·이주아 블로킹 3.0개 vs 현대건설 수비 불안",
+        "IBK 2연승, 현대건설은 12/15 도로공사전 1-3 패"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트 · 연합뉴스 12/14"
+    },
+    {
+      kind:"match", id:"bk-18", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.18", dow:"금", time:"19:00", venue:"잠실학생체육관", live:false,
+      home:"서울 삼성", away:"고양 소노",
+      hRank:"2위", hRec:"13승 7패", aRank:"9위", aRec:"8승 11패",
+      hForm:"LLLLW", aForm:"LLWWW",
+      hFormTxt:"12/14 LG 69-83 패, 12/12 DB 73-92 패",
+      aFormTxt:"12/12 정관장 76-81 패, 12/5 정관장 68-91 패",
+      ha:"삼성 홈 6승4패, 소노 원정 3승7패. 올 시즌 맞대결은 삼성 2승 0패예요.",
+      pts:[
+        "삼성: 케렘 칸터 24.1점 10.7리바운드·크리스 맥컬러 13.5점 — 2위·홈 6승4패",
+        "소노: 오브라이언트 22.4점·이정현 19.4점(복귀 후 출전 제한)·케빈 켐바오 12.9점",
+        "삼성은 최근 4연패, 소노는 최근 2연패 — 양 팀 모두 반등이 필요"
+      ],
+      vars:"삼성은 12/14 기준 확인된 부상자 없음. 소노는 이정현(족저근막염·골타박)이 12/9 복귀했지만 25분 내외 출전 제한, 스카티 제임스(허리) 장기 결장, 조석호 허벅지에서 복귀.",
+      pct:58,
+      ai:"서울 삼성 58 : 고양 소노 42. 삼성이 4연패에 빠졌지만 홈과 맞대결 2승 0패로 반등에 유리해요.",
+      reasons:[
+        "맞대결 삼성 2승 0패, 홈 6승4패 vs 소노 원정 3승7패",
+        "소노 이정현 출전 제한·스카티 제임스 결장으로 로스터가 얇음",
+        "삼성 4연패의 원인은 실점 증가 — 소노 화력과 맞물려 접전 가능"
+      ],
+      src:"KBL 12/15 순위 · 데일리IL 12/14 · 점프볼 12/12"
+    },
+    {
+      kind:"match", id:"wb-18", sport:"basket", league:"WKBL 여자프로농구", rnd:"정규리그",
+      day:"12.18", dow:"금", time:"19:00", venue:"용인실내체육관", live:false,
+      home:"용인 삼성생명", away:"부천 하나은행",
+      hRank:"4위", hRec:"7승 6패", aRank:"6위", aRec:"4승 9패",
+      hForm:"LLWLL", aForm:"WLWLL",
+      hFormTxt:"12/14 BNK 61-72 패, 12/11 KB 66-78 패",
+      aFormTxt:"12/13 KB 83-62 승, 12/12 우리은행 54-63 패",
+      ha:"삼성생명 홈 용인. 하나은행은 12/13 KB전 83-62 대승으로 기세가 올랐어요. 삼성생명은 2연패.",
+      pts:[
+        "삼성생명: 7승 6패·4위, 최근 2연패 (KB 66-78, BNK 61-72)",
+        "하나은행: 12/13 KB 83-62 대승 — 6연승 팀을 꺾음, 최근 3경기 2승",
+        "하나은행은 부상 선수 복귀를 앞두고 있어 로스터가 두터워지는 중"
+      ],
+      vars:"하나은행은 부상 선수 복귀를 앞두고 있어요. 삼성생명은 특별한 부상 보도 없음.",
+      pct:53,
+      ai:"삼성생명 53 : 하나은행 47. 순위는 삼성생명이 높지만 최근 흐름은 하나은행이 좋아 근소한 홈 우세예요.",
+      reasons:[
+        "삼성생명 7승 6패 4위 vs 하나은행 4승 9패 6위",
+        "하나은행 최근 3경기 2승 (KB 83-62 대승)",
+        "삼성생명 2연패 속 홈 반등"
+      ],
+      src:"WKBL 12/15 순위 · 머니투데이 12/16 · 세계일보 12/15"
+    },
+
+    /* ───────── 12.19 (토) ───────── */
+    {
+      kind:"match", id:"vb-m-19", sport:"volley", league:"V-리그 남자부", rnd:"3라운드",
+      day:"12.19", dow:"토", time:"14:00", venue:"천안유관순체육관", live:false,
+      home:"현대캐피탈", away:"KB손해보험",
+      hRank:"1위", hRec:"8승 4패 · 승점 23", aRank:"7위", aRec:"2승 9패 · 승점 6",
+      hForm:"LWWWL", aForm:"LLLWL",
+      hFormTxt:"12/15 우리카드 1-3 패, 12/11 KB 3-1 승",
+      aFormTxt:"12/13 대한항공 0-3 패, 12/11 현대캐피탈 1-3 패",
+      ha:"현대캐피탈 홈 천안. KB는 올 시즌 현대캐피탈과 1·2라운드 모두 3-1로 졌어요.",
+      pts:[
+        "현대캐피탈: 허수봉 20점·공격 효율 63%, 레오 43.6%·장추안, 이준협 세트 성공률 54% — 공격·블로킹 1위",
+        "KB: 장지원 리시브 36.8%·경기당 26.5회, 외국인 아히·보이 영입 후에도 3연패",
+        "현대캐피탈은 12/15 우리카드전 1-3 패로 3연승 마감 — 반등 경기"
+      ],
+      vars:"양 팀 특별한 결장 보도 없음. KB는 홈 6경기 전패지만 이번 경기는 원정이에요.",
+      pct:78,
+      ai:"현대캐피탈 78 : KB손해보험 22. 선두가 홈에서 최하위를 만나 이번 주 전력 차가 가장 큰 경기예요.",
+      reasons:[
+        "현대캐피탈 1·2라운드 모두 KB에 3-1 승",
+        "현대캐피탈 공격·블로킹 1위, 득점마진 +63 리그 1위",
+        "KB 2승 9패·최근 3연패"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트 · 연합뉴스 12/14"
+    },
+    {
+      kind:"match", id:"vb-w-19", sport:"volley", league:"V-리그 여자부", rnd:"3라운드",
+      day:"12.19", dow:"토", time:"16:00", venue:"김천실내체육관", live:false,
+      home:"한국도로공사", away:"흥국생명",
+      hRank:"1위", hRec:"8승 4패 · 승점 25", aRank:"5위", aRec:"5승 6패 · 승점 14",
+      hForm:"WLLWL", aForm:"WLWWL",
+      hFormTxt:"12/15 현대건설 3-1 승, 12/11 흥국생명 2-3 패",
+      aFormTxt:"12/11 도로공사 3-2 승, 12/8 IBK 1-3 패",
+      ha:"도로공사 홈 김천. 12/11 흥국생명 홈에서 흥국이 3-2로 이겼던 리턴매치. 도로공사는 12/15 현대건설 3-1 승.",
+      pts:[
+        "도로공사: 모마 22.9점·서브에이스 0.40개, 문정원 리시브 41.1%(1위)·디그 22개, 김세빈 블로킹 0.85개",
+        "흥국생명: 정호영 공격 효율 34.4%·자스티스 서브 0.31개 — 12/11 도로공사에 3-2 승",
+        "도로공사는 블로킹·러닝 세트 하위, 흥국은 서브 압박 하위"
+      ],
+      vars:"양 팀 특별한 결장 보도 없음. 도로공사는 12/15 경기 후 4일 휴식, 흥국생명은 12/16 정관장 원정 후 3일 휴식.",
+      pct:60,
+      ai:"한국도로공사 60 : 흥국생명 40. 1위 도로공사가 홈과 리시브 우위로 앞서지만 12/11 맞대결에선 흥국생명이 3-2로 이겼어요.",
+      reasons:[
+        "도로공사 1위·승점 25 vs 흥국생명 5위·승점 14",
+        "문정원 리시브 41.1% 1위 vs 흥국 서브 압박 하위",
+        "12/11 맞대결 흥국 3-2 승 — 흥국의 자신감 변수"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트"
+    },
+    {
+      kind:"match", id:"bk-19a", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.19", dow:"토", time:"14:00", venue:"부산사직체육관", live:false,
+      home:"부산 KCC", away:"울산 현대모비스",
+      hRank:"8위", hRec:"9승 12패", aRank:"10위", aRec:"5승 15패",
+      hForm:"LLWWL", aForm:"WLLLL",
+      hFormTxt:"12/13 가스공사 79-100 패, 12/11 SK 81-87 패",
+      aFormTxt:"12/13 수원 KT 96-88 승, 12/12 LG 81-94 패",
+      ha:"KCC 홈 5승5패, 현대모비스 원정 2승8패. 올 시즌 맞대결 1승 1패 (10/5 KCC 97-87, 10/29 현대모비스 96-89).",
+      pts:[
+        "KCC: 루이스 킹 20.1점·숀 롱 18.2점 12.6리바운드·허훈 16.0점 8.2어시",
+        "현대모비스: 스펠맨 23.7점(3점 45.8%)·베즐리 21.3점·이우석 13.3점",
+        "KCC 최근 5경기 3승 2패 vs 현대모비스 1승 4패"
+      ],
+      vars:"KCC 부상 없음. 현대모비스 게이지 프림 결장, 베즐리·이우석 복귀. 코트사이드 예측 KCC 66%.",
+      pct:68,
+      ai:"KCC 68 : 현대모비스 32. KCC가 홈과 화력에서 앞서고, 현대모비스는 원정 2승8패로 약해요.",
+      reasons:[
+        "KCC 득점 86.5 vs 현대모비스 81.3, 홈 5승5패 vs 원정 2승8패",
+        "현대모비스 최근 5경기 1승 4패",
+        "코트사이드 AI 예측 KCC 66%"
+      ],
+      src:"KBL 12/15 순위 · 코트사이드 12/19 · teamkeys 12/19"
+    },
+    {
+      kind:"match", id:"bk-19b", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.19", dow:"토", time:"14:00", venue:"잠실학생체육관", live:false,
+      home:"서울 SK", away:"원주 DB",
+      hRank:"4위", hRec:"10승 9패", aRank:"6위", aRec:"10승 10패",
+      hForm:"LWWLW", aForm:"WLWLL",
+      hFormTxt:"12/15 수원 KT 75-92 패, 12/13 정관장 69-64 승",
+      aFormTxt:"12/12 삼성 92-73 승, 12/10 가스공사 81-86 패",
+      ha:"SK 홈 8승3패(홈 강함) vs DB 원정 5승6패. 올 시즌 맞대결 SK 2승 0패, 12/5 82-65 완승.",
+      pts:[
+        "SK: 자밀 워니 21.1점 10.5리바운드·안영준 15.0점·힉스 13.8점 — 홈 8승3패",
+        "DB: 엘런슨 25.1점 9.6리바운드·해먼즈 19.5점·알바노 18.1점 7.3어시",
+        "SK는 12/15 KT에 75-92 패, DB는 12/12 삼성 92-73 승"
+      ],
+      vars:"SK 에디 다니엘 12/15 KT전 복귀(대퇴이두근 8주), 안영준·톨렌티노 12/11 복귀. DB 엘런슨·해먼즈·알바노 정상 가동.",
+      pct:55,
+      ai:"서울 SK 55 : 원주 DB 45. SK의 홈 8승3패와 맞대결 2승 0패가 조금 더 무겁게 보여요.",
+      reasons:[
+        "SK 홈 8승3패·맞대결 2승 0패(12/5 82-65)",
+        "SK 홈 강세 vs DB 원정 5승6패",
+        "DB 엘런슨·해먼즈 골밑이 SK 워니를 상대로 우위 — 접전"
+      ],
+      src:"KBL 12/15 순위 · Scorebase 12/19 · 픽스티비 프리뷰 12/13"
+    },
+    {
+      kind:"match", id:"bk-19c", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.19", dow:"토", time:"16:30", venue:"수원 KT 소닉붐 아레나", live:false,
+      home:"수원 KT", away:"창원 LG",
+      hRank:"7위", hRec:"9승 11패", aRank:"5위", aRec:"11승 10패",
+      hForm:"WLLWW", aForm:"WWWLW",
+      hFormTxt:"12/15 SK 92-75 승, 12/13 현대모비스 88-96 패",
+      aFormTxt:"12/14 삼성 83-69 승, 12/12 현대모비스 94-81 승",
+      ha:"KT 홈 5승4패, LG 원정 4승6패. 올 시즌 맞대결 1승 1패.",
+      pts:[
+        "KT: 패리스 배스 30.2점(1위)·10.2리바운드, 12월 4경기 평균 37.5점 — 트레이 포터 13.1점",
+        "LG: 아치 굿윈 19.5점·아셈 마레이 16.5점 14.3리바운드·양홍석 12.7점·유기상 12.6점 — 3연승",
+        "KT 홈 5승4패·최근 5경기 3승 vs LG 3연승"
+      ],
+      vars:"KT 김선형이 충수염 수술 후 12/13 복귀, 당분간 1·4쿼터 제한 출전. 하윤기 결장, 문성곤 불확실. LG 특별한 부상 보도 없음.",
+      pct:52,
+      ai:"수원 KT 52 : 창원 LG 48. 배스의 폭발력과 홈 이점이 LG의 3연승 기세를 살짝 앞서요.",
+      reasons:[
+        "배스 30.2점·12월 평균 37.5점 vs LG 마레이·굿윈",
+        "KT 홈 5승4패, 김선형 복귀",
+        "LG 3연승·마레이 14.3리바운드 — KT 골밑 열세"
+      ],
+      src:"KBL 12/15 순위 · 스포츠월드 12/16 · 데일리IL 12/16"
+    },
+    {
+      kind:"match", id:"wb-19a", sport:"basket", league:"WKBL 여자프로농구", rnd:"정규리그",
+      day:"12.19", dow:"토", time:"14:00", venue:"아산이순신체육관", live:false,
+      home:"아산 우리은행", away:"부산 BNK 썸",
+      hRank:"5위", hRec:"6승 6패", aRank:"2위", aRec:"7승 6패",
+      hForm:"WLWWL", aForm:"WWLLW",
+      hFormTxt:"12/12 하나은행 63-54 승, 12/7 KB 62-77 패",
+      aFormTxt:"12/14 삼성생명 72-61 승, 12/12 신한은행 71-64 승",
+      ha:"우리은행 홈 아산. BNK는 2연승(신한·삼성)이지만 김소니아가 결장 중이에요.",
+      pts:[
+        "우리은행: 김단비 16.9점 9.0리바운드·강이슬·카타야마 나나",
+        "BNK: 김소니아 결장 속 이소희·타니무라 리카가 12/12 신한전 각 17점",
+        "BNK 2연승으로 공동 2위, 우리은행 5위와 1경기 차"
+      ],
+      vars:"BNK 김소니아가 12/9 기준 2주 결장으로 이번 주도 못 뛸 가능성이 커요. 우리은행은 김단비·강이슬 건강.",
+      pct:52,
+      ai:"우리은행 52 : BNK 썸 48. 김소니아 공백이 있는 BNK와 최근 흐름이 좋은 우리은행이 팽팽해요.",
+      reasons:[
+        "BNK 김소니아 결장 — 골밑 공백",
+        "우리은행 홈 + 김단비·강이슬 쌍포",
+        "BNK 이소희·리카가 12/12 신한전 각 17점으로 공백을 메움"
+      ],
+      src:"WKBL 12/15 순위 · 머니투데이 12/16 · 세계일보 12/15"
+    },
+    {
+      kind:"match", id:"wb-19b", sport:"basket", league:"WKBL 여자프로농구", rnd:"정규리그",
+      day:"12.19", dow:"토", time:"16:00", venue:"인천도원체육관", live:false,
+      home:"인천 신한은행", away:"청주 KB스타즈",
+      hRank:"1위", hRec:"7승 5패", aRank:"3위", aRec:"7승 6패",
+      hForm:"LLWLW", aForm:"LWWWW",
+      hFormTxt:"12/12 BNK 64-71 패, 12/6 삼성생명 69-73 패",
+      aFormTxt:"12/13 하나은행 62-83 패, 12/11 삼성생명 78-66 승",
+      ha:"신한은행 홈 인천도원, KB 원정. 신한은행은 최근 5경기 1승 4패로 흔들리고 KB는 6연승 뒤 한 번 졌어요.",
+      pts:[
+        "신한은행: 노구치 사쿠라 14.0점 9.7리바운드·김지영 12.2점 6.8어시·홍유순 10.8점 7.8리바운드·가네다",
+        "KB: 박지수 복귀 후 6연승 → 12/13 하나에 62-83 패, 7승 6패",
+        "신한은행 1위 7승 5패, KB와 0.5경기 차"
+      ],
+      vars:"KB 박지수 복귀 후 정상 가동. 신한은행 가네다 마나 합류, 노구치 사쿠라 몸상태가 관건.",
+      pct:51,
+      ai:"신한은행 51 : KB스타즈 49. 순위·홈만 보면 신한은행, 최근 흐름은 KB가 좋아 반반에 가까워요.",
+      reasons:[
+        "신한은행 최근 5경기 1승 4패, 평균 64.4득점·70.4실점",
+        "KB 박지수 복귀 후 6연승 (12/13 패배 전)",
+        "신한 홈·사쿠라 9.7리바운드 vs KB 리바운드 강점"
+      ],
+      src:"WKBL 12/15 순위 · 머니투데이 12/16 · 뉴스핌 12/16"
+    },
+
+    /* ───────── 12.20 (일) ───────── */
+    {
+      kind:"match", id:"vb-m-20", sport:"volley", league:"V-리그 남자부", rnd:"3라운드",
+      day:"12.20", dow:"일", time:"14:00", venue:"대전충무체육관", live:false,
+      home:"삼성화재", away:"OK저축은행",
+      hRank:"3위", hRec:"7승 4패 · 승점 20", aRank:"6위", aRec:"3승 8패 · 승점 12",
+      hForm:"WLWWW", aForm:"LWLLW",
+      hFormTxt:"12/12 한국전력 3-2 승, 12/9 OK 2-3 패",
+      aFormTxt:"12/9 삼성화재 3-2 승, 12/5 우리카드 2-3 패",
+      ha:"삼성화재 홈 대전. 12/9 OK저축은행 홈에서 OK가 3-2로 이겼던 리턴매치예요.",
+      pts:[
+        "삼성화재: 호키 27.7점·왕빈·송명근, 리시브 1위 강승일 — 홈 대전",
+        "OK저축은행: 러셀 26.0점·서브 압박 1위 — 12/9 삼성화재에 3-2 승",
+        "삼성화재 홈 강세 vs OK 원정 약세"
+      ],
+      vars:"양 팀 결장 보도 없음. OK는 12/13 대한항공전 0-3 패 후 5일 휴식, 삼성화재는 12/17 대한항공전 후 3일 휴식.",
+      pct:62,
+      ai:"삼성화재 62 : OK저축은행 38. 순위·전력은 삼성화재지만, 12/9 맞대결 패배를 잊으면 안 돼요.",
+      reasons:[
+        "삼성화재 3위·승점 20 vs OK 6위·승점 12",
+        "삼성화재 홈·호키 27.7점·리시브 1위",
+        "12/9 OK 3-2 승 — 러셀 38점 봉쇄가 관건"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트"
+    },
+    {
+      kind:"match", id:"vb-w-20", sport:"volley", league:"V-리그 여자부", rnd:"3라운드",
+      day:"12.20", dow:"일", time:"16:00", venue:"숲 스타디움(광주)", live:false,
+      home:"SOOP", away:"정관장",
+      hRank:"7위", hRec:"2승 9패 · 승점 7", aRank:"6위", aRec:"4승 7패 · 승점 11",
+      hForm:"LWLWL", aForm:"WLLLL",
+      hFormTxt:"12/12 IBK 1-3 패, 12/9 정관장 3-1 승",
+      aFormTxt:"12/13 GS칼텍스 3-1 승, 12/9 SOOP 1-3 패",
+      ha:"SOOP 홈. 12/9 정관장 홈에서 SOOP이 3-1로 이겼던 리턴매치예요.",
+      pts:[
+        "SOOP: 이즈쉬에 공격 효율 45.4%(1위)·블로킹 4.5개, 오드리아나 16.5점 — 12/9 정관장에 3-1 승",
+        "정관장: 박혜민 16점·서브에이스 11개(12/13 GS전), 리시브·공격 효율 최하위",
+        "두 팀 승점 4점 차, 최하위 싸움"
+      ],
+      vars:"양 팀 특별한 결장 보도 없음. 정관장은 12/16 흥국생명전, SOOP은 12/17 GS전 후 3일 휴식.",
+      pct:48,
+      ai:"SOOP 48 : 정관장 52. 정관장이 한 계단 위지만 12/9엔 SOOP이 이겼고 홈 이점도 있어 접전이에요.",
+      reasons:[
+        "정관장 4승 7패·승점 11 vs SOOP 2승 9패·승점 7",
+        "SOOP 이즈쉬에 공격 효율 1위·홈",
+        "12/9 SOOP 3-1 승 — 정관장 리시브가 관건"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트"
+    },
+    {
+      kind:"match", id:"bk-20a", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.20", dow:"일", time:"14:00", venue:"안양 정관장 아레나", live:false,
+      home:"안양 정관장", away:"대구 한국가스공사",
+      hRank:"1위", hRec:"15승 6패", aRank:"3위", aRec:"10승 9패",
+      hForm:"LWWWL", aForm:"WWWWL",
+      hFormTxt:"12/13 SK 64-69 패, 12/12 소노 81-76 승",
+      aFormTxt:"12/13 KCC 100-79 승, 12/10 DB 86-81 승",
+      ha:"정관장 홈 9승2패(리그 최고) vs 가스공사 원정 4승5패. 올 시즌 맞대결은 정관장 2승 0패.",
+      pts:[
+        "정관장: 라숀 토마스 13.2점·데이본 리드 12.6점·변준형 11.6점 5.7어시 — 홈 9승2패",
+        "가스공사: 케베 알루마 19.4점·라건아 15.7점·벨란겔 14.7점 — 4연승",
+        "정관장 1위·홈 9승2패, 가스공사 3위·4연승"
+      ],
+      vars:"정관장 존 무니 시즌 아웃(무릎), 변준형 복귀. 가스공사 박준영 복귀, 벨란겔 정상.",
+      pct:57,
+      ai:"안양 정관장 57 : 한국가스공사 43. 1위의 홈 9승2패와 맞대결 2승 0패가 크지만, 4연승 가스공사의 화력도 만만치 않아요.",
+      reasons:[
+        "정관장 홈 9승2패·맞대결 2승 0패",
+        "가스공사 4연승·12/13 KCC에 100점",
+        "정관장은 존 무니 공백 — 리바운드 열세 변수"
+      ],
+      src:"KBL 12/15 순위 · KBL 공식 상대전적 · 점프볼 12/12"
+    },
+    {
+      kind:"match", id:"bk-20b", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.20", dow:"일", time:"16:30", venue:"고양소노아레나", live:false,
+      home:"고양 소노", away:"서울 SK",
+      hRank:"9위", hRec:"8승 11패", aRank:"4위", aRec:"10승 9패",
+      hForm:"LLWWW", aForm:"LWWLW",
+      hFormTxt:"12/12 정관장 76-81 패, 12/5 정관장 68-91 패",
+      aFormTxt:"12/15 수원 KT 75-92 패, 12/13 정관장 69-64 승",
+      ha:"소노 홈 5승4패 vs SK 원정 2승6패(원정 약점). 12/3 맞대결은 소노가 81-73으로 이겼어요.",
+      pts:[
+        "소노: 오브라이언트 22.4점·이정현 19.4점·케빈 켐바오 12.9점 — 홈 5승4패",
+        "SK: 자밀 워니 21.1점 10.5리바운드·안영준 15.0점 — 원정 2승6패",
+        "12/3 소노 81-73 승, SK는 12/15 KT전 패배"
+      ],
+      vars:"소노 이정현 출전 제한(25분 내외), 스카티 제임스 결장. SK 에디 다니엘 복귀, 안영준·톨렌티노 정상.",
+      pct:45,
+      ai:"고양 소노 45 : 서울 SK 55. SK가 순위에서 앞서지만 원정 2승6패로 약하고, 소노는 홈에서 강해요.",
+      reasons:[
+        "SK 원정 2승6패 vs 소노 홈 5승4패",
+        "12/3 맞대결 소노 81-73 승",
+        "SK 워니 21.1점·10.5리바운드 — 골밑 우위"
+      ],
+      src:"KBL 12/15 순위 · 12/3 경기 결과 · 데일리IL 12/14"
+    },
+    {
+      kind:"match", id:"bk-20c", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.20", dow:"일", time:"16:30", venue:"잠실학생체육관", live:false,
+      home:"서울 삼성", away:"수원 KT",
+      hRank:"2위", hRec:"13승 7패", aRank:"7위", aRec:"9승 11패",
+      hForm:"LLLLW", aForm:"WLLWW",
+      hFormTxt:"12/14 LG 69-83 패, 12/12 DB 73-92 패",
+      aFormTxt:"12/15 SK 92-75 승, 12/13 현대모비스 88-96 패",
+      ha:"삼성 홈 6승4패 vs KT 원정 4승7패. 삼성은 홈, KT는 원정에서 약한 편이에요.",
+      pts:[
+        "삼성: 케렘 칸터 24.1점 10.7리바운드·맥컬러 13.5점 — 2위·4연패",
+        "KT: 패리스 배스 30.2점(12월 평균 37.5점)·트레이 포터 13.1점·김선형 복귀(제한 출전)",
+        "삼성 홈 6승4패, KT 원정 4승7패"
+      ],
+      vars:"KT 김선형 제한 출전·하윤기 결장. 삼성 부상자 없음.",
+      pct:51,
+      ai:"서울 삼성 51 : 수원 KT 49. 2위 삼성의 홈 이점과 배스의 30점대 폭발력이 맞붙는 접전이에요.",
+      reasons:[
+        "삼성 2위·홈 6승4패 vs KT 원정 4승7패",
+        "배스 30.2점·12월 37.5점 — 삼성 수비가 관건",
+        "삼성 4연패 vs KT 최근 5경기 3승"
+      ],
+      src:"KBL 12/15 순위 · 스포츠월드 12/16 · 데일리IL 12/16"
+    },
+    {
+      kind:"match", id:"wb-20", sport:"basket", league:"WKBL 여자프로농구", rnd:"정규리그",
+      day:"12.20", dow:"일", time:"16:00", venue:"아산이순신체육관", live:false,
+      home:"아산 우리은행", away:"용인 삼성생명",
+      hRank:"5위", hRec:"6승 6패", aRank:"4위", aRec:"7승 6패",
+      hForm:"WLWWL", aForm:"LLWLL",
+      hFormTxt:"12/12 하나은행 63-54 승, 12/7 KB 62-77 패",
+      aFormTxt:"12/14 BNK 61-72 패, 12/11 KB 66-78 패",
+      ha:"우리은행 홈 아산 2연전(19일 BNK, 20일 삼성생명). 12/4 맞대결은 우리은행 77-58 완승.",
+      pts:[
+        "우리은행: 김단비·강이슬·카타야마 나나 — 12/4 삼성생명 77-58 승",
+        "삼성생명: 7승 6패·최근 5경기 1승 4패",
+        "우리은행은 12/19 BNK전 후 백투백 — 체력 변수"
+      ],
+      vars:"삼성생명 특별한 부상 보도 없음. 우리은행도 주축 건강하지만 19~20일 홈 백투백이에요.",
+      pct:55,
+      ai:"우리은행 55 : 삼성생명 45. 최근 흐름과 12/4 맞대결 완승으로 우리은행이 우세해요.",
+      reasons:[
+        "12/4 맞대결 우리은행 77-58 완승",
+        "삼성생명 최근 5경기 1승 4패",
+        "우리은행 홈·김단비 16.9점 9.0리바운드"
+      ],
+      src:"WKBL 12/15 순위 · 뉴스핌 12/16"
+    },
+
+    /* ───────── 12.21 (월) ───────── */
+    {
+      kind:"match", id:"bk-21", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.21", dow:"월", time:"19:00", venue:"부산사직체육관", live:false,
+      home:"부산 KCC", away:"창원 LG",
+      hRank:"8위", hRec:"9승 12패", aRank:"5위", aRec:"11승 10패",
+      hForm:"LLWWL", aForm:"WWWLW",
+      hFormTxt:"12/13 가스공사 79-100 패, 12/11 SK 81-87 패",
+      aFormTxt:"12/14 삼성 83-69 승, 12/12 현대모비스 94-81 승",
+      ha:"KCC 홈 5승5패 vs LG 원정 4승6패. 양 팀 모두 12/19·20 경기 후 1~2일 휴식으로 만나요.",
+      pts:[
+        "KCC: 루이스 킹 20.1점·숀 롱 18.2점 12.6리바운드·허훈 8.2어시",
+        "LG: 굿윈 19.5점·마레이 16.5점 14.3리바운드·양홍석 12.7점·유기상 12.6점 — 3연승",
+        "LG 11승 10패·3연승 vs KCC 9승 12패·2연패"
+      ],
+      vars:"양 팀 특별한 부상 보도 없음. KCC는 12/19·20 경기, LG는 12/19 KT전 후 이 경기.",
+      pct:48,
+      ai:"KCC 48 : LG 52. LG가 3연승과 마레이의 리바운드로 근소 우세해요. KCC 홈 화력이 변수예요.",
+      reasons:[
+        "LG 11승 10패·3연승 vs KCC 9승 12패·2연패",
+        "마레이 14.3리바운드 — KCC 골밑 열세",
+        "KCC 홈 5승5패, 득점력은 상위권"
+      ],
+      src:"KBL 12/15 순위 · Daum 선수 기록 12/16"
+    },
+    {
+      kind:"match", id:"wb-21", sport:"basket", league:"WKBL 여자프로농구", rnd:"정규리그",
+      day:"12.21", dow:"월", time:"19:00", venue:"부천체육관", live:false,
+      home:"부천 하나은행", away:"인천 신한은행",
+      hRank:"6위", hRec:"4승 9패", aRank:"1위", aRec:"7승 5패",
+      hForm:"WLWLL", aForm:"LLWLW",
+      hFormTxt:"12/13 KB 83-62 승, 12/12 우리은행 54-63 패",
+      aFormTxt:"12/12 BNK 64-71 패, 12/6 삼성생명 69-73 패",
+      ha:"하나은행 홈 부천. 하나은행은 12/13 KB 83-62 대승으로 최근 3경기 2승.",
+      pts:[
+        "하나은행: 12/13 KB에 83-62 대승, 최근 3경기 2승",
+        "신한은행: 1위 7승 5패지만 최근 5경기 1승 4패",
+        "하나은행은 부상 선수 복귀가 가까워지며 반등 재료가 생겼어요"
+      ],
+      vars:"하나은행 부상 선수 복귀 임박. 신한은행은 가네다 합류 후 첫 원정 2연전.",
+      pct:42,
+      ai:"하나은행 42 : 신한은행 58. 순위·전력은 신한은행이 앞서지만 최근 흐름은 하나은행이 좋아요.",
+      reasons:[
+        "신한은행 1위 7승 5패 vs 하나은행 4승 9패",
+        "하나은행 최근 3경기 2승 (12/13 KB전 83-62)",
+        "신한은행 최근 5경기 1승 4패 — 반등 필요"
+      ],
+      src:"WKBL 12/15 순위 · 머니투데이 12/16 · 세계일보 12/15"
+    },
+
+    /* ───────── 12.22 (화) ───────── */
+    {
+      kind:"match", id:"vb-m-22", sport:"volley", league:"V-리그 남자부", rnd:"3라운드",
+      day:"12.22", dow:"화", time:"19:00", venue:"인천계양체육관", live:false,
+      home:"대한항공", away:"현대캐피탈",
+      hRank:"4위", hRec:"6승 5패 · 승점 18", aRank:"1위", aRec:"8승 4패 · 승점 23",
+      hForm:"WWLLW", aForm:"LWWWL",
+      hFormTxt:"12/13 OK 3-0 승, 12/10 우리카드 3-0 승",
+      aFormTxt:"12/15 우리카드 1-3 패, 12/11 KB 3-1 승",
+      ha:"대한항공 홈 인천계양. 12/6 현대캐피탈 홈에서 3-0 승 — 이번엔 대한항공 홈 리턴매치예요.",
+      pts:[
+        "현대캐피탈: 허수봉 20점·공격 효율 63%, 레오 43.6%·장추안, 공격·블로킹 1위",
+        "대한항공: 정지석 결장 속 케트진스키·임재영·정한용, 최준혁 블로킹 2.0개 — 최근 2연승",
+        "현대캐피탈 1위·승점 23, 대한항공 4위·승점 18"
+      ],
+      vars:"대한항공 정지석(허리) 결장 여부가 최대 변수. 현대캐피탈 결장 보도 없음.",
+      pct:54,
+      ai:"대한항공 46 : 현대캐피탈 54. 1위 현대캐피탈이 전력상 조금 앞서지만 대한항공 홈·2연승·정지석 복귀 여부에 따라 뒤집힐 수 있어요.",
+      reasons:[
+        "현대캐피탈 1위·승점 23 vs 대한항공 4위·승점 18",
+        "현대캐피탈 공격·블로킹 1위, 허수봉·레오 공격 효율 상위",
+        "12/6 현대캐피탈 홈 3-0 승 — 대한항공 홈 설욕전"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트 · KOVO 예매 일정 12/22"
+    },
+    {
+      kind:"match", id:"vb-w-22", sport:"volley", league:"V-리그 여자부", rnd:"3라운드",
+      day:"12.22", dow:"화", time:"19:00", venue:"장충체육관(서울)", live:false,
+      home:"GS칼텍스", away:"한국도로공사",
+      hRank:"2위", hRec:"8승 3패 · 승점 23", aRank:"1위", aRec:"8승 4패 · 승점 25",
+      hForm:"LLWWW", aForm:"WLLWL",
+      hFormTxt:"12/13 정관장 1-3 패, 12/10 현대건설 0-3 패",
+      aFormTxt:"12/15 현대건설 3-1 승, 12/11 흥국생명 2-3 패",
+      ha:"GS칼텍스 홈 장충. 12/6 도로공사 홈에서 GS가 3-1로 이겼어요. 1위 도로공사와 2위 GS의 선두 싸움.",
+      pts:[
+        "GS칼텍스: 실바 22.9점·오세연 블로킹 0.93개(1위), 공격·블로킹 1위 — 2연패 탈출 노림",
+        "한국도로공사: 모마 22.9점·문정원 리시브 41.1%·김세빈 블로킹 0.85개 — 리시브 1위",
+        "승점 25 vs 23 — GS가 이기면 승점·승수 동률"
+      ],
+      vars:"양 팀 특별한 결장 보도 없음. GS는 12/17 SOOP전, 도로공사는 12/19 흥국전 후 만나요.",
+      pct:53,
+      ai:"GS칼텍스 53 : 한국도로공사 47. 홈에서 2연패를 끊으려는 GS가 근소하게 앞서지만, 도로공사의 리시브가 더 안정적이에요.",
+      reasons:[
+        "GS 홈·공격·블로킹 1위, 도로공사 리시브 1위",
+        "12/6 맞대결 GS 3-1 승",
+        "GS 2연패 vs 도로공사 12/15 현대건설 3-1 승"
+      ],
+      src:"KOVO 12/15 순위 · kvolley 주간 리포트 · KOVO 일정 12/22"
+    },
+    {
+      kind:"match", id:"bk-22", sport:"basket", league:"KBL 남자프로농구", rnd:"정규리그",
+      day:"12.22", dow:"화", time:"19:00", venue:"잠실학생체육관", live:false,
+      home:"서울 삼성", away:"울산 현대모비스",
+      hRank:"2위", hRec:"13승 7패", aRank:"10위", aRec:"5승 15패",
+      hForm:"LLLLW", aForm:"WLLLL",
+      hFormTxt:"12/14 LG 69-83 패, 12/12 DB 73-92 패",
+      aFormTxt:"12/13 수원 KT 96-88 승, 12/12 LG 81-94 패",
+      ha:"삼성 홈 6승4패 vs 현대모비스 원정 2승8패.",
+      pts:[
+        "삼성: 칸터 24.1점 10.7리바운드·맥컬러 13.5점 — 2위",
+        "현대모비스: 스펠맨 23.7점·베즐리 21.3점·이우석 13.3점 — 10위·원정 2승8패",
+        "현대모비스 최근 5경기 1승 4패"
+      ],
+      vars:"삼성 부상자 없음. 현대모비스 게이지 프림 결장.",
+      pct:72,
+      ai:"서울 삼성 72 : 현대모비스 28. 2위 삼성이 홈에서 최하위를 만나 우세해요.",
+      reasons:[
+        "삼성 2위·홈 6승4패 vs 현대모비스 10위·원정 2승8패",
+        "현대모비스 최근 5경기 1승 4패",
+        "칸터 24.1점 10.7리바운드"
+      ],
+      src:"KBL 12/15 순위 · KBL·골문티비 일정 12/22"
+    },
+
+    /* ───────── 비시즌 종목 리포트 ───────── */
+    {
+      kind:"status", id:"st-football", sport:"football",
+      title:"K리그 2026 시즌 종료 · 겨울 휴식기",
+      stTitle:"K리그 2026 시즌 리포트",
+      sub:"이번 주 국내 공식 경기 없음 · 2027 시즌 준비",
+      badge:"시즌 종료",
+      brief:"FC서울 10년 만에 우승(74점) · 수원 삼성·수원FC·대구 승격 → 2027 K리그1 14개 구단",
+      report:"2026 K리그1은 12/6 최종전, 12/12 승강 플레이오프 2차전(광주 2-1 서울 이랜드, 합계 3-2)으로 막을 내렸어요. 광주가 잔류했고 김천 상무는 연고 계약 문제로 자동 강등, K리그2에서는 수원 삼성·수원FC·대구FC가 승격해 2027 시즌 K리그1은 14개 구단으로 늘어나요.",
+      rows:[
+        ["우승","FC서울 · 74점 (10년 만, 통산 7회)"],
+        ["2~4위","대전 59 · 울산 57 · 강원 55"],
+        ["강등","김천 상무 (연고 이전 자동 강등)"],
+        ["승격","수원 삼성 · 수원FC · 대구FC"],
+        ["승강PO","광주FC, 서울 이랜드 꺾고 잔류 (합계 3-2)"],
+        ["2027 시즌","14개 구단 · 팀당 39경기 예정 · 개막일 미발표"]
+      ],
+      points:[
+        "2026 득점왕 울산 야고(17골), 도움왕 이동경(13도움)",
+        "파울루 벤투 감독 전북 현대 부임, 수원 삼성 복귀와 함께 ‘수퍼매치’ 4년 만에 부활",
+        "울산은 ACLE 플레이오프, 강원은 ACL2 출전"
+      ],
+      src:"K리그 공식 2026 최종 순위(12/6) · 연합뉴스 12/12·12/13 · 조선일보 12/14"
+    },
+    {
+      kind:"status", id:"st-baseball", sport:"baseball",
+      title:"KBO 2026 시즌 종료 · FA 스토브리그",
+      stTitle:"KBO 2026 · FA 스토브리그",
+      sub:"이번 주 국내 공식 경기 없음 · FA 시장 한창",
+      badge:"비시즌",
+      brief:"삼성, 12년 만에 한국시리즈 우승(4승 1패 KT) · FA 22명 중 11명 계약·총액 835억",
+      report:"2026 한국시리즈는 삼성이 정규시즌 1위 KT를 시리즈 4승 1패로 꺾고 12년 만에 통산 9번째 우승을 차지했어요. 지금은 FA 스토브리그 한복판으로, FA 22명 중 11명이 계약해 총액 835억원을 기록 중이고 11명이 남았어요.",
+      rows:[
+        ["한국시리즈","삼성 4승 1패 KT — 12년 만·통산 9번째"],
+        ["정규시즌 1위","KT 위즈 (KS 준우승)"],
+        ["FA 계약","22명 중 11명 · 총액 835억 (12/15 기준)"],
+        ["최대 계약","구자욱 SSG 8년 최대 308억 (삼성→SSG)"],
+        ["주요 계약","원태인 삼성 4년 195억 · 홍창기 KIA 4년 100억 · 최지훈 SSG 4년 67억 · 양의지 두산 2년 55억"],
+        ["남은 FA","박동원·정수빈·박치국·김호령·김민혁·배정대·오윤석·김민수·한승혁·최재훈·권희동"],
+        ["추가 소식","함덕주 키움 2년 12억 · 김상수 KT 2+1년 18억 잔류"],
+        ["2027 개막","일정·개막전 미발표 (2026은 3/28 개막)"]
+      ],
+      points:[
+        "2026 관중 1277만 명 — 3년 연속 역대 최다",
+        "FA 시장은 1월까지 이어질 전망 — KT 내부 FA 5명(김민혁·배정대·오윤석·김민수·한승혁)이 최대 변수",
+        "2027 정규시즌 일정은 지난해처럼 12월 중순 발표가 기대돼요"
+      ],
+      src:"KBS 11/9 · 뉴시스 11/9 · 아시아투데이 12/16 · 픽스티비 이적시장 12/16 19:34 · KBO 데이터 데스크"
+    },
+    {
+      kind:"status", id:"st-lol", sport:"lol",
+      title:"LoL 비시즌 · 2027 LCK 스토브리그",
+      stTitle:"LoL 2027 LCK 스토브리그",
+      sub:"이번 주 국내 공식 대회 없음 · 2026 KeSPA컵은 8월 종료",
+      badge:"비시즌",
+      brief:"2026 KeSPA컵 우승 DN SOOPers · 2027 LCK 개막일 미발표 (1월 중순 예상)",
+      report:"2026 LoL KeSPA컵은 7/20~8/18에 열려 DN SOOPers가 결승에서 농심을 3-0으로 꺾고 우승했어요. 12월 셋째 주인 지금은 2027 시즌 비시즌으로 국내 공식 경기가 없어요. Riot은 2027 LCK 개막일을 아직 발표하지 않았고 1월에 일정을 발표한다고 했어요.",
+      rows:[
+        ["2026 KeSPA컵","DN SOOPers 우승 (결승 3-0 농심, 8/18)"],
+        ["2026 LCK","Gen.G 우승 (결승 3-1 한화생명)"],
+        ["2027 LCK 개막","미발표 — Riot ‘1월 발표’ · 지난 시즌 1/14 LCK컵 개막"],
+        ["다른 리그","LEC 윈터 1/15 개막 확정 · LCK·LPL·LCS·LCP 미정"],
+        ["FA 시장","2026-11-17 개시 · 10개 팀 2027 로스터 확정"],
+        ["주요 이적","제우스 HLE→T1 · 기인·캐니언 GEN→HLE · 바이퍼→키움 DRX · 데프트→농심"]
+      ],
+      points:[
+        "T1: 제우스-오너-페이커-페이즈-케리아",
+        "한화생명: 기인-캐니언-제카-구마유시-커리어",
+        "Gen.G: 시우-샤벨-쵸비-룰러-클라우드",
+        "키움 DRX: 해태-루시드-스카웃-바이퍼-듀로"
+      ],
+      src:"이투데이 12/9 · 인사이트 12/4 · leggends.lol 12/13 · Riot 11/13·12/11"
+    }
+  ];
+
+  var listEl = document.getElementById("spList");
+  if (!listEl) return;
+  var hintEl = document.getElementById("spHint");
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#spFilters .sp-chip"));
+  var byId = {};
+  GAMES.forEach(function(g){ byId[g.id] = g; });
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function formChips(f){
+    var out = "";
+    String(f || "").split("").forEach(function(c){
+      if (c === "W") out += '<i class="w" aria-label="승">승</i>';
+      else if (c === "L") out += '<i class="l" aria-label="패">패</i>';
+    });
+    return out;
+  }
+  function badge(sport){
+    var m = META[sport];
+    return '<span class="sp-badge ' + m.cls + '">' + m.emoji + ' ' + m.name + '</span>';
+  }
+
+  function matchCard(g){
+    var hp = g.pct, ap = 100 - hp;
+    var winName = hp >= ap ? g.home : g.away;
+    var winPct = Math.max(hp, ap);
+    return '<button class="sp-card' + (g.live ? ' live' : '') + '" type="button" data-game="' + g.id + '" aria-label="' +
+      esc(g.home + ' 대 ' + g.away + ' 경기 분석 보기') + '">' +
+      '<span class="sp-top">' + badge(g.sport) +
+        '<span class="sp-lg">' + esc(g.league) + ' · ' + esc(g.rnd) + '</span>' +
+        '<span class="sp-time' + (g.live ? ' live' : '') + '">' + (g.live ? '● ' : '') + esc(g.time) + '</span>' +
+      '</span>' +
+      '<div class="sp-match">' +
+        '<div class="sp-team"><b>' + esc(g.home) + '</b><small>' + esc(g.hRank + ' · ' + g.hRec) + '</small></div>' +
+        '<div class="sp-vs">VS</div>' +
+        '<div class="sp-team away"><b>' + esc(g.away) + '</b><small>' + esc(g.aRank + ' · ' + g.aRec) + '</small></div>' +
+      '</div>' +
+      '<div class="sp-venue">📍 ' + esc(g.venue) + '</div>' +
+      '<div class="sp-pred"><div class="sp-pred-lbl"><span>AI 우세 예측</span><b>' + esc(winName) + ' ' + winPct + '%</b></div>' +
+        '<div class="sp-bar"><i style="width:' + winPct + '%"></i></div></div>' +
+      '<div class="sp-more">경기 전력 분석 보기 <span aria-hidden="true">›</span></div>' +
+    '</button>';
+  }
+
+  function statusCard(g){
+    var m = META[g.sport];
+    return '<button class="sp-card sp-status-card" type="button" data-game="' + g.id + '" aria-label="' + esc(g.stTitle + ' 리포트 보기') + '">' +
+      '<span class="sp-top">' + badge(g.sport) + '<span class="sp-lg">' + esc(g.badge) + '</span><span class="sp-time">리포트</span></span>' +
+      '<div class="sp-st-h"><span class="sp-st-ico" aria-hidden="true">' + m.emoji + '</span>' +
+        '<span class="sp-st-t"><b>' + esc(g.title) + '</b><small>' + esc(g.sub) + '</small></span></div>' +
+      '<p class="sp-st-brief">' + esc(g.brief) + '</p>' +
+      '<div class="sp-more">시즌 리포트 보기 <span aria-hidden="true">›</span></div>' +
+    '</button>';
+  }
+
+  function tcard(name, rank, rec, form, side){
+    return '<div class="sp-tcard ' + (side === "홈" ? "home" : "away") + '">' +
+      '<span class="side">' + side + '</span><b>' + esc(name) + '</b>' +
+      '<span class="rec">' + esc(rank) + ' · ' + esc(rec) + '</span>' +
+      '<div class="sp-form">' + formChips(form) + '</div>' +
+      '<span class="sp-form-lbl">최근 5경기 (최신 왼쪽)</span></div>';
+  }
+
+  function matchBody(g){
+    var m = META[g.sport];
+    var hp = g.pct, ap = 100 - hp;
+    var hWin = hp >= ap;
+    var h = '';
+    h += '<div class="sd-block"><h4><em>MATCH</em> 경기 정보</h4>';
+    h += '<div class="sp-sheet-meta">' + badge(g.sport) + ' ' + esc(g.league) + ' · ' + esc(g.rnd) + '<br>' + esc(g.day) + ' (' + g.dow + ') ' + esc(g.time) + ' · ' + esc(g.venue) + '</div>';
+    h += '<div class="sp-sheet-status">' + (g.live ? '● ' + esc(g.status) : esc(g.day + ' (' + g.dow + ') ' + g.time + ' 예정')) + '</div></div>';
+
+    h += '<div class="sd-block"><h4><em>TEAM</em> 양 팀 순위 · 최근 5경기 흐름</h4>';
+    h += '<div class="sp-teamgrid">' + tcard(g.home, g.hRank, g.hRec, g.hForm, "홈") + tcard(g.away, g.aRank, g.aRec, g.aForm, "원정") + '</div>';
+    h += '<p class="sp-form-note"><b>홈</b> ' + esc(g.hFormTxt) + '<br><b>원정</b> ' + esc(g.aFormTxt) + '</p>';
+    h += '<p class="sp-ha">🏟 ' + esc(g.ha) + '</p></div>';
+
+    h += '<div class="sd-block"><h4><em>WATCH</em> 핵심 관전 포인트</h4><ul class="sd-list">';
+    g.pts.forEach(function(p){ h += '<li>' + esc(p) + '</li>'; });
+    h += '</ul></div>';
+
+    h += '<div class="sd-block"><h4><em>VAR</em> 부상 · 로스터 변수</h4><p class="sd-duty">' + esc(g.vars) + '</p></div>';
+
+    h += '<div class="sd-block"><h4><em>AI PICK</em> AI 전력 분석 &amp; 우세 예측</h4>';
+    h += '<div class="sp-pickbox">' +
+      '<div class="sp-pickrow ' + (hWin ? 'top' : 'lose') + '"><b>' + esc(g.home) + ' (홈)</b><span>' + hp + '%</span></div>' +
+      '<div class="sp-bar big sp-split"><i style="width:' + hp + '%"></i><u style="width:' + ap + '%"></u></div>' +
+      '<div class="sp-pickrow ' + (!hWin ? 'top' : 'lose') + '"><b>' + esc(g.away) + ' (원정)</b><span>' + ap + '%</span></div>' +
+      '</div>';
+    h += '<p class="sp-ai">' + esc(g.ai) + '</p><ul class="sd-list">';
+    g.reasons.forEach(function(r){ h += '<li>' + esc(r) + '</li>'; });
+    h += '</ul><p class="note">※ 재미로 보는 AI 승부 예측이에요. 배당·구매·베팅을 권하지 않아요.</p></div>';
+
+    h += '<div class="sd-block"><h4><em>DATA</em> 자료 기준</h4><p class="note">' + esc(g.src) + '</p></div>';
+    return h;
+  }
+
+  function statusBody(g){
+    var h = '';
+    h += '<div class="sd-block"><h4><em>REPORT</em> 시즌 현황</h4><p class="sd-duty">' + esc(g.report) + '</p></div>';
+    h += '<div class="sd-block"><h4><em>TABLE</em> 한눈에 정리</h4><div class="sp-st-rows">';
+    g.rows.forEach(function(r){ h += '<div class="sp-st-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; });
+    h += '</div></div>';
+    h += '<div class="sd-block"><h4><em>POINT</em> 핵심 포인트</h4><ul class="sd-list">';
+    g.points.forEach(function(p){ h += '<li>' + esc(p) + '</li>'; });
+    h += '</ul></div>';
+    h += '<div class="sd-block"><h4><em>DATA</em> 자료 기준</h4><p class="note">' + esc(g.src) + '</p></div>';
+    return h;
+  }
+
+  function dayLabel(day){
+    var dow = "";
+    GAMES.forEach(function(g){ if (g.day === day && g.dow) dow = g.dow; });
+    return '<div class="sp-day"><b>' + esc(day) + ' (' + esc(dow) + ')</b>' +
+      (day === "12.16" ? '<span class="today">오늘</span>' : '') +
+      '<span>국내 경기</span><span class="cnt" data-day-cnt="' + day + '"></span></div>';
+  }
+
+  function render(filter){
+    var matches = GAMES.filter(function(g){ return g.kind === "match" && (filter === "all" || g.sport === filter); });
+    var statuses = GAMES.filter(function(g){ return g.kind === "status" && (filter === "all" || g.sport === filter); });
+    var html = "";
+    var order = [], groups = {};
+    matches.forEach(function(g){ if (!groups[g.day]){ groups[g.day] = []; order.push(g.day); } groups[g.day].push(g); });
+    order.forEach(function(day){
+      html += dayLabel(day) + '<div class="sp-cards">' + groups[day].map(matchCard).join("") + '</div>';
+    });
+    if (statuses.length){
+      html += '<div class="sp-day"><b>비시즌</b><span>종목 리포트</span><span class="cnt">' + statuses.length + '종목</span></div>' +
+        '<div class="sp-cards">' + statuses.map(statusCard).join("") + '</div>';
+    }
+    if (!html) html = '<div class="sp-empty">이번 주에는 이 종목 경기가 없어요.</div>';
+    listEl.innerHTML = html;
+    order.forEach(function(day){
+      var el = listEl.querySelector('[data-day-cnt="' + day + '"]');
+      if (el) el.textContent = groups[day].length + '경기';
+    });
+    if (hintEl){
+      if (filter === "all") hintEl.textContent = "전체 29경기 · 비시즌 리포트 3종목 — 종목 칩을 눌러 걸러 볼 수 있어요.";
+      else {
+        var nm = META[filter] ? META[filter].name : filter;
+        hintEl.textContent = nm + " · " + (matches.length ? matches.length + "경기" : "이번 주 경기 없음") + (statuses.length ? " + 비시즌 리포트" : "") + " — 카드를 누르면 AI 전력 분석이 열려요.";
+      }
+    }
+    chips.forEach(function(c){
+      var on = c.getAttribute("data-sport") === filter;
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){ render(c.getAttribute("data-sport")); });
+  });
+
+  /* ── 분석 시트 ── */
+  var sheetWrap = document.getElementById("sheetWrap");
+  var sheet = sheetWrap ? sheetWrap.querySelector(".sheet") : null;
+  var sheetBody = document.getElementById("sheetBody");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var sheetTeam = document.getElementById("sheetTeam");
+  var sheetAva = document.getElementById("sheetAva");
+  var sheetX = document.getElementById("sheetX");
+  var spLastFocus = null, spOpen = false;
+
+  function openGame(id){
+    var g = byId[id];
+    if (!g || !sheetWrap) return;
+    var m = META[g.sport];
+    spLastFocus = document.activeElement;
+    spOpen = true;
+    sheetTitle.textContent = g.kind === "status" ? g.stTitle : (g.home + " vs " + g.away);
+    sheetTeam.textContent = g.kind === "status" ? (m.emoji + " " + m.name + " · 시즌 리포트") : (g.league + " · " + g.day + " (" + g.dow + ") " + g.time);
+    sheetAva.innerHTML = '<span class="sp-ava-emoji" aria-hidden="true">' + m.emoji + '</span>';
+    sheetBody.innerHTML = g.kind === "status" ? statusBody(g) : matchBody(g);
+    sheetWrap.hidden = false;
+    sheetWrap.classList.add("open");
+    document.documentElement.classList.add("modal-open");
+    if (sheet) sheet.scrollTop = 0;
+    if (sheetX) sheetX.focus({preventScroll:true});
+  }
+  function restoreFocus(){
+    if (!spOpen) return;
+    spOpen = false;
+    if (spLastFocus && spLastFocus.focus) spLastFocus.focus({preventScroll:true});
+  }
+
+  listEl.addEventListener("click", function(e){
+    var t = e.target;
+    while (t && t !== listEl){
+      if (t.getAttribute && t.getAttribute("data-game")){ openGame(t.getAttribute("data-game")); return; }
+      t = t.parentNode;
+    }
+  });
+  if (sheetX) sheetX.addEventListener("click", function(){ setTimeout(restoreFocus, 0); });
+  if (sheetWrap){
+    var back = sheetWrap.querySelector(".sheet-back");
+    if (back) back.addEventListener("click", function(){ setTimeout(restoreFocus, 0); });
+  }
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") setTimeout(restoreFocus, 0);
+  });
+
+  render("all");
+})();
+</script>
+
 <script>
 /* 크롬·Vercel 단독판 — 피클 앱에서만 동작하는 prompt: 링크를 안내 토스트로 바꿉니다. */
 (function(){
