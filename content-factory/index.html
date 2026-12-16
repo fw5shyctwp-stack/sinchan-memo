@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>🎬 콘텐츠 공장 대시보드</title>
+<title>🏢 최세빈 컴퍼니 — AI 사무실 &amp; 대시보드</title>
 <style>
   :root{
     --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
@@ -367,27 +367,268 @@
   @media (prefers-reduced-motion: reduce){
     .badge.live i{animation:none}
   }
+
+  /* ══════════ 최세빈 컴퍼니 · AI 사무실 ══════════ */
+  :root{
+    --office-wall:#F7EDD8;
+    --office-wall2:#EFE2C6;
+    --office-floor:#E9DBC0;
+    --bub-bg:#FFFFFF;
+    --bub-ink:#16140F;
+    --bub-line:#16140F;
+    --z-mgmt:#FFE8DF;
+    --z-content:#EBF5D2;
+    --z-dev:#E0EEFA;
+    --z-money:#FCEFCB;
+    --z-line:rgba(22,20,15,.13);
+    --wood:#C68C4F;
+    --wood-d:#8E5E2B;
+    --mon:#1F1B17;
+    --mon-scr:#0E2B1C;
+    --plate:#16140F;
+    --plate-ink:#FAF7EF;
+    --office-ink:#2B2317;
+    --office-dim:#7C6A50;
+    --team1:#7FB800;
+    --team2:#2F7FE0;
+    --team3:#D98A00;
+  }
+  html[data-theme="dark"]{
+    --office-wall:#221F1A;
+    --office-wall2:#1B1814;
+    --office-floor:#15130F;
+    --bub-bg:#2A2722;
+    --bub-ink:#FAF7EF;
+    --bub-line:#050506;
+    --z-mgmt:#2E1F1B;
+    --z-content:#1D2913;
+    --z-dev:#142435;
+    --z-money:#2C2413;
+    --z-line:rgba(255,255,255,.11);
+    --wood:#9A6A39;
+    --wood-d:#68431E;
+    --mon:#0C0B0A;
+    --mon-scr:#0E2B1C;
+    --plate:#F4F1E8;
+    --plate-ink:#16140F;
+    --office-ink:#F5F1E7;
+    --office-dim:#B7AB95;
+    --team1:#BEEE45;
+    --team2:#6FB3FF;
+    --team3:#FFC04A;
+  }
+  html.modal-open, html.modal-open body{overflow:hidden}
+
+  /* 탭 5칸 */
+  .tabs{grid-template-columns:repeat(5,1fr);gap:5px;padding:0 10px 10px}
+  .tab{padding:8px 1px 7px;font-size:13.5px;letter-spacing:-.03em;min-height:54px}
+  .tab em{font-size:19px;line-height:1}
+  .tab span{white-space:nowrap}
+
+  .co-name{
+    font-family:var(--disp);font-weight:400;letter-spacing:-.02em;
+    font-size:clamp(30px,9.6vw,46px);line-height:1.12;margin:8px 0 6px;color:#fff;
+    text-shadow:0 0 28px rgba(232,52,31,.45);
+  }
+  .co-name span{font-size:.8em}
+
+  /* ── 사무실 플로어 ── */
+  .office{
+    max-width:720px;margin:0 auto;border-radius:20px;overflow:hidden;
+    border:1.5px solid var(--line);background:var(--office-wall);color:var(--office-ink);
+    box-shadow:var(--shadow);
+  }
+  .office-wall{
+    position:relative;padding:14px 12px 12px;
+    background:repeating-linear-gradient(0deg, var(--office-wall) 0 21px, var(--office-wall2) 21px 22px);
+    border-bottom:2px solid var(--z-line);
+  }
+  .signboard{
+    display:flex;flex-direction:column;align-items:center;gap:1px;width:fit-content;max-width:100%;
+    margin:0 auto 12px;padding:7px 18px 8px;border-radius:12px;text-align:center;
+    background:var(--desk);color:#fff;border:2px solid #000;box-shadow:0 3px 0 #000;
+  }
+  .signboard span{font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--lime-soft)}
+  .signboard b{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.2;letter-spacing:.01em}
+  .wall-row{display:grid;grid-template-columns:84px minmax(0,1fr) 62px;gap:8px;align-items:center}
+  .win{position:relative;height:72px;border-radius:8px;border:3px solid #4A3A2A;overflow:hidden;
+    background:linear-gradient(#0C1430,#1B2750 68%,#33417A)}
+  .win::before,.win::after{content:"";position:absolute;background:#4A3A2A;z-index:2}
+  .win::before{left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%)}
+  .win::after{left:0;right:0;top:50%;height:3px;transform:translateY(-50%)}
+  .win .stars{position:absolute;inset:0;opacity:.85;background-image:radial-gradient(#FFF6C9 1px,transparent 1.4px),radial-gradient(#FFF6C9 1px,transparent 1.4px);background-size:22px 18px,34px 26px;background-position:4px 6px,12px 12px}
+  .win .moon{position:absolute;right:10px;top:8px;width:13px;height:13px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 12px #FFE9A8;z-index:1}
+  .win .city{position:absolute;left:0;right:0;bottom:0;height:17px;background:repeating-linear-gradient(90deg,#0A1024 0 7px,transparent 7px 11px,#141C3D 11px 19px,transparent 19px 25px)}
+  .wb{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:7px 9px;border-radius:6px;background:#FFFDF6;color:#2A2318;border:3px solid #8B7B66;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);text-align:center;min-width:0;height:72px}
+  .wb small{font-size:11px;font-weight:800;color:#85745C;letter-spacing:-.01em;line-height:1.25}
+  .wb b{font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--coral);line-height:1.2}
+  .wclock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:62px;height:62px;border-radius:50%;justify-self:center;background:#FFFDF5;border:3px solid #4A3A2A;color:#2A2318;box-shadow:inset 0 0 0 2px rgba(0,0,0,.04)}
+  .wclock b{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .wclock small{font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.08em;color:#85745C}
+
+  .floor{display:grid;gap:10px;padding:12px 9px 14px;background:var(--office-floor)}
+  .zone{border-radius:14px;padding:8px 6px 10px;border:1.5px solid var(--z-line);background:var(--z-mgmt);min-width:0}
+  .zone.z-content{background:var(--z-content)}
+  .zone.z-dev{background:var(--z-dev)}
+  .zone.z-money{background:var(--z-money)}
+  .zh{display:flex;align-items:center;gap:6px;margin:0 4px 6px;min-width:0}
+  .zh b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .zh span{margin-left:auto;font-size:12px;font-weight:700;color:var(--office-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+
+  .unit{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;
+    padding:5px 1px 4px;border-radius:12px;text-align:center;cursor:pointer;
+    transition:transform .12s ease,background .12s ease;-webkit-tap-highlight-color:transparent}
+  .unit:hover{background:rgba(255,255,255,.5)}
+  html[data-theme="dark"] .unit:hover{background:rgba(255,255,255,.07)}
+  .unit:active{transform:scale(.95)}
+  .unit:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+  .bubble{position:relative;display:block;max-width:100%;padding:4px 7px 5px;border-radius:9px;
+    background:var(--bub-bg);color:var(--bub-ink);border:1.5px solid var(--bub-line);
+    font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:-.03em;word-break:keep-all;
+    box-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:7px;height:7px;
+    background:var(--bub-bg);border-right:1.5px solid var(--bub-line);border-bottom:1.5px solid var(--bub-line);
+    transform:translateX(-50%) rotate(45deg)}
+  .ava{display:block;width:50px;height:63px;margin-top:8px;position:relative;z-index:1;animation:bob 3.4s ease-in-out infinite}
+  .unit:nth-child(2n) .ava{animation-delay:-1.5s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  .ava svg{display:block;width:100%;height:100%}
+  .ava.lg{width:62px;height:78px;margin-top:0;animation:none;flex:0 0 auto}
+  .pdesk{position:relative;display:block;width:68px;height:29px;margin-top:-15px;z-index:2}
+  .pdesk::before,.pdesk::after{content:"";position:absolute;top:21px;width:5px;height:8px;background:var(--wood-d);border-radius:0 0 2px 2px}
+  .pdesk::before{left:6px}
+  .pdesk::after{right:6px}
+  .dtop{position:absolute;left:0;right:0;top:12px;height:10px;border-radius:3px;background:var(--wood);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22)}
+  .mon{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:31px;height:21px;z-index:3;
+    border-radius:4px 4px 2px 2px;background:var(--mon);border:1.5px solid #000;display:grid;place-items:center;
+    box-shadow:0 0 10px rgba(168,232,21,.28)}
+  .mon i{display:grid;place-items:center;width:21px;height:11px;border-radius:2px;background:var(--mon-scr);font-style:normal;font-size:9px;line-height:1}
+  .plate{display:flex;flex-direction:column;align-items:center;margin-top:2px;padding:2px 6px 3px;border-radius:6px;
+    background:var(--plate);color:var(--plate-ink);max-width:100%;min-width:0;line-height:1.18}
+  .plate b{font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .plate span{font-size:10.5px;font-weight:700;opacity:.78;white-space:nowrap}
+  .prop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:124px;
+    border-radius:12px;border:1.5px dashed var(--z-line);color:var(--office-dim);font-size:12px;font-weight:800}
+  .prop i{font-style:normal;font-size:28px;line-height:1}
+
+  /* ── 조직도 ── */
+  .org{max-width:720px;margin:0 auto;display:flex;flex-direction:column}
+  .olink{width:2px;height:14px;margin:0 auto;background:repeating-linear-gradient(var(--ink2) 0 4px,transparent 4px 8px);opacity:.55}
+  .onode{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 13px;border-radius:18px;
+    border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-width:0}
+  .onode:active{transform:scale(.99)}
+  .onode .oico{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--panel2);border:1.5px solid var(--line)}
+  .onode b{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .onode small{display:block;font-size:14.5px;color:var(--ink2);margin-top:2px;line-height:1.4}
+  .onode .ogo{margin-left:auto;flex:0 0 auto;font-size:22px;color:var(--ink2);font-weight:800}
+  .onode.ceo{background:var(--desk);color:#fff;border-color:var(--desk)}
+  .onode.ceo small{color:var(--desk-dim)}
+  .onode.ceo .oico{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+  .onode.ceo .ogo{color:var(--desk-dim)}
+  .onode.mgr{border-color:var(--coral)}
+  .tsum{display:flex;align-items:center;gap:10px;margin:2px 2px;font-size:13.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .tsum::before,.tsum::after{content:"";flex:1 1 auto;height:1.5px;background:var(--line)}
+  .teams{display:grid;gap:10px}
+  .team{border-radius:18px;border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--shadow);overflow:hidden;min-width:0;border-top:5px solid var(--team1)}
+  .team.t-dev{border-top-color:var(--team2)}
+  .team.t-money{border-top-color:var(--team3)}
+  .team-h{display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;border-bottom:1.5px solid var(--line)}
+  .team-h em{font-style:normal;font-size:19px}
+  .team-h span{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink2);font-weight:800}
+  .tm{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-top:1px solid var(--line2);min-width:0}
+  .team-h + .tm{border-top:0}
+  .tm:active{background:var(--panel2)}
+  .tm .ti2{flex:0 0 auto;font-size:20px}
+  .tm b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .tm small{display:block;font-size:13.5px;color:var(--ink2);line-height:1.4;margin-top:1px}
+  .tm .go{margin-left:auto;flex:0 0 auto;font-size:19px;color:var(--ink2)}
+
+  /* ── 오늘의 회사 한 장 ── */
+  .snap{display:grid;gap:8px}
+  .srow{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:15px;border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-width:0}
+  .srow .si{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--panel2);border:1px solid var(--line2)}
+  .srow .st{min-width:0;flex:1 1 auto}
+  .srow .st b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .srow .st span{display:block;font-size:14.5px;color:var(--ink2);line-height:1.45;margin-top:1px}
+  .srow .sv{flex:0 0 auto;font-family:var(--mono);font-size:18px;font-weight:800;letter-spacing:-.03em}
+  .jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .jumps .btn{flex:1 1 130px}
+
+  /* ── 웹서비스 & 게임 ── */
+  .linkgrid{display:grid;gap:8px}
+  .linkcard{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-width:0}
+  .linkcard:active{transform:scale(.99)}
+  .lc-ico{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:var(--panel2);border:1.5px solid var(--line)}
+  .lc-t{min-width:0;flex:1 1 auto}
+  .lc-t b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+  .lc-t small{display:block;font-size:13.5px;color:var(--ink2);margin-top:1px;line-height:1.35}
+  .lc-go{flex:0 0 auto;font-size:18px;font-weight:800;color:var(--coral)}
+
+  /* ── 직원 상세 시트 ── */
+  .sheet-wrap{position:fixed;inset:0;z-index:100;display:none}
+  .sheet-wrap.open{display:flex;align-items:flex-end;justify-content:center}
+  .sheet-back{position:absolute;inset:0;background:rgba(8,8,10,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .sheet{position:relative;width:min(580px,100%);max-height:88vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;
+    padding:8px 16px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px -24px rgba(0,0,0,.6);
+    animation:sheetUp .22s cubic-bezier(.2,.8,.3,1)}
+  @keyframes sheetUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 12px}
+  .sheet-top{display:flex;align-items:flex-start;gap:12px}
+  .sheet-id{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+  .sheet-id > div{min-width:0}
+  .sheet-id .sd-team{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--coral)}
+  .sheet-id h3{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0}
+  .sheet-x{flex:0 0 auto;width:42px;height:42px;border-radius:13px;border:1.5px solid var(--line);background:var(--panel2);display:grid;place-items:center;font-size:18px;font-weight:800}
+  .sheet-x:active{transform:scale(.94)}
+  .sd-body{margin-top:4px}
+  .sd-block{margin-top:16px}
+  .sd-block h4{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:13px;font-family:var(--mono);letter-spacing:.06em;font-weight:800;color:var(--ink2)}
+  .sd-block h4 em{font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--coral);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .sd-block h4 small{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:0;color:var(--ink2)}
+  .sd-duty{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0;padding:12px 13px;border-radius:13px;background:var(--panel2);border:1.5px solid var(--line2);line-height:1.45}
+  .sd-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .sd-list li{position:relative;padding-left:17px;font-size:15.5px;line-height:1.5}
+  .sd-list li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--coral)}
+  .sd-block .acts{margin-top:2px}
+  .sd-block .btn{font-size:15px;min-height:46px}
+
+  @media (min-width:620px){
+    .tabs{gap:6px;padding:0 12px 10px}
+    .tab{flex-direction:row;gap:5px;font-size:15px;min-height:54px;padding:8px 2px}
+    .tab em{font-size:18px}
+    .desks{gap:6px}
+    .ava{width:58px;height:73px}
+    .teams{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .linkgrid{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:640px){
+    .sheet-wrap.open{align-items:center}
+    .sheet{border-radius:24px;border-bottom:1.5px solid var(--line);max-height:84vh;padding-bottom:24px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ava{animation:none}
+    .sheet{animation:none}
+  }
+
 </style>
 <style>
-  /* ── 크롬 단독판: 피클 전용(prompt:) 버튼 안내 토스트 ── */
   #cfToast{
     position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
     transform:translate(-50%,14px);z-index:9999;
     max-width:min(440px,calc(100vw - 32px));
     display:flex;align-items:flex-start;gap:9px;
-    padding:12px 14px;border-radius:13px;
-    background:var(--desk);color:var(--desk-ink);
+    padding:12px 16px;border-radius:15px;
+    background:#16140F;color:#FAF7EF;
     border:1px solid rgba(255,255,255,.12);
     box-shadow:0 18px 40px -18px rgba(0,0,0,.65);
-    font-family:var(--sans);font-size:12.5px;line-height:1.45;
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;font-size:14.5px;line-height:1.5;
     opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
   }
   #cfToast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-  #cfToast b{color:var(--lime);font-weight:700}
-  #cfToast .cf-t-x{
-    flex:0 0 auto;margin-left:auto;font-size:15px;line-height:1;opacity:.6;
-    padding:0 0 0 6px;
-  }
+  #cfToast b{color:#C6FA5B;font-weight:800}
+  #cfToast .cf-t-x{flex:0 0 auto;margin-left:auto;font-size:16px;line-height:1;opacity:.6;padding:0 0 0 6px;color:inherit}
 </style>
 </head>
 <body>
@@ -395,8 +636,8 @@
 <header class="bar">
   <div class="bar-in">
     <div class="brand">
-      <b>콘텐츠 공장</b>
-      <span>CONTENT FACTORY</span>
+      <b>최세빈 컴퍼니</b>
+      <span>SEBIN COMPANY · AI OFFICE</span>
     </div>
     <div class="bar-r">
       <span class="clock" id="clock">--:--</span>
@@ -404,17 +645,223 @@
     </div>
   </div>
   <nav class="tabs" role="tablist" aria-label="대시보드 칸">
-    <button class="tab on" data-tab="ops" role="tab" aria-selected="true"><em>📊</em>운영</button>
-    <button class="tab" data-tab="money" role="tab" aria-selected="false"><em>💰</em>수익</button>
-    <button class="tab" data-tab="market" role="tab" aria-selected="false"><em>📈</em>시황</button>
-    <button class="tab" data-tab="entry" role="tab" aria-selected="false"><em>🎁</em>응모</button>
+    <button class="tab on" data-tab="office" role="tab" aria-selected="true"><em>🏢</em><span>AI 사무실</span></button>
+    <button class="tab" data-tab="ops" role="tab" aria-selected="false"><em>🎬</em><span>운영</span></button>
+    <button class="tab" data-tab="money" role="tab" aria-selected="false"><em>💰</em><span>수익</span></button>
+    <button class="tab" data-tab="market" role="tab" aria-selected="false"><em>📈</em><span>시황</span></button>
+    <button class="tab" data-tab="entry" role="tab" aria-selected="false"><em>🎁</em><span>응모</span></button>
   </nav>
 </header>
 
 <main class="wrap">
 
+  <!-- ══════════ AI 사무실 ══════════ -->
+  <section class="panel on" id="tab-office">
+
+    <section class="desk">
+      <div class="desk-lbl"><s></s>SEBIN COMPANY · AI OFFICE</div>
+      <h1 class="co-name">최세빈 컴퍼니 <span aria-hidden="true">🏢</span></h1>
+      <p class="desk-meta">AI 직원 <b>8명</b> + 대표 최세빈 님이 오늘도 일하는 중<br>2026년 12월 16일 (수) · <b>18:55</b> 기준 · 직원을 누르면 업무 카드가 열려요</p>
+      <div class="desk-grid">
+        <div class="dbox"><span>AI 직원</span><b>8<small>명</small></b></div>
+        <div class="dbox"><span>공개 영상</span><b>19<small>편</small></b></div>
+        <div class="dbox"><span>무료 경품</span><b>163<small>건</small></b></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="en">AI OFFICE</span><h2>🏢 AI 사무실 플로어</h2><span class="cnt">9명 출근 중</span></div>
+      <div class="office" role="group" aria-label="AI 사무실 플로어 — 직원을 누르면 상세 카드가 열립니다">
+        <div class="office-wall">
+          <div class="signboard"><span>SEBIN COMPANY</span><b>최세빈 컴퍼니</b></div>
+          <div class="wall-row">
+            <div class="win" aria-hidden="true"><i class="stars"></i><i class="moon"></i><i class="city"></i></div>
+            <div class="wb"><small>오늘의 회사 목표</small><b>월 수익 200만원</b><small>그리고 오늘도 3편 🎬</small></div>
+            <div class="wclock" aria-hidden="true"><b id="wallTime">18:55</b><small>KST</small></div>
+          </div>
+        </div>
+        <div class="floor">
+
+          <div class="zone z-mgmt">
+            <div class="zh"><b>경영진</b><span>대표 · 총괄</span></div>
+            <div class="desks">
+              <button class="unit" type="button" data-staff="ceo" aria-label="대표 최세빈 님 상세 카드 열기">
+                <span class="bubble">결재 대기 1건</span>
+                <span class="ava" data-ava="ceo" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>👑</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>최세빈</b><span>대표</span></span>
+              </button>
+              <button class="unit" type="button" data-staff="bamtol" aria-label="총괄 실장 밤톨이 상세 카드 열기">
+                <span class="bubble">사무실 배포 중</span>
+                <span class="ava" data-ava="bamtol" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>🐾</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>밤톨이</b><span>총괄 실장</span></span>
+              </button>
+              <div class="prop" aria-hidden="true"><i>🪴</i><span>화분</span></div>
+            </div>
+          </div>
+
+          <div class="zone z-content">
+            <div class="zh"><b>🎬 콘텐츠 팀</b><span>대본 → 영상 → 검수</span></div>
+            <div class="desks">
+              <button class="unit" type="button" data-staff="writer" aria-label="작가 상세 카드 열기">
+                <span class="bubble">내일 3편 소재</span>
+                <span class="ava" data-ava="writer" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>✍️</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>작가</b><span>콘텐츠 팀</span></span>
+              </button>
+              <button class="unit" type="button" data-staff="pd" aria-label="영상 PD 상세 카드 열기">
+                <span class="bubble">14종 배달 완료</span>
+                <span class="ava" data-ava="pd" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>🎬</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>영상 PD</b><span>콘텐츠 팀</span></span>
+              </button>
+              <button class="unit" type="button" data-staff="inspector" aria-label="검수관 상세 카드 열기">
+                <span class="bubble">3편 검수 통과</span>
+                <span class="ava" data-ava="inspector" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>🔎</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>검수관</b><span>콘텐츠 팀</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="zone z-dev">
+            <div class="zh"><b>💻 개발 팀</b><span>웹 · 게임 · 대시보드</span></div>
+            <div class="desks">
+              <button class="unit" type="button" data-staff="vibecoder" aria-label="바이브코더 상세 카드 열기">
+                <span class="bubble">사무실 코딩 중</span>
+                <span class="ava" data-ava="vibecoder" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>💻</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>바이브코더</b><span>개발 팀</span></span>
+              </button>
+              <button class="unit" type="button" data-staff="qa" aria-label="QA 검사관 상세 카드 열기">
+                <span class="bubble">390px 검수 중</span>
+                <span class="ava" data-ava="qa" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>✅</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>QA 검사관</b><span>개발 팀</span></span>
+              </button>
+              <div class="prop" aria-hidden="true"><i>☕</i><span>커피</span></div>
+            </div>
+          </div>
+
+          <div class="zone z-money">
+            <div class="zh"><b>💰 수익/영업 팀</b><span>경품 · 홍보</span></div>
+            <div class="desks">
+              <button class="unit" type="button" data-staff="hunter" aria-label="헌터 상세 카드 열기">
+                <span class="bubble">누적 163건!</span>
+                <span class="ava" data-ava="hunter" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>🎁</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>헌터</b><span>수익/영업</span></span>
+              </button>
+              <button class="unit" type="button" data-staff="marketer" aria-label="마케터 상세 카드 열기">
+                <span class="bubble">홍보 쇼츠 완성</span>
+                <span class="ava" data-ava="marketer" aria-hidden="true"></span>
+                <span class="pdesk" aria-hidden="true"><span class="mon"><i>📣</i></span><span class="dtop"></span></span>
+                <span class="plate"><b>마케터</b><span>수익/영업</span></span>
+              </button>
+              <div class="prop" aria-hidden="true"><i>💰</i><span>금고</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="note" style="margin:10px 2px 0">책상 위 <b>말풍선</b>은 지금 상태예요. <b>직원을 누르면</b> 담당 업무 · 오늘 한 일 · 바로가기 링크가 열려요.</p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="en">ORG CHART</span><h2>조직도</h2><span class="cnt">눌러서 상세 보기</span></div>
+      <div class="org">
+        <button class="onode ceo" type="button" data-staff="ceo">
+          <span class="oico" aria-hidden="true">👑</span>
+          <span><b>대표 (CEO) · 최세빈 님</b><small>최종 결정 · 수익 챙기기</small></span>
+          <span class="ogo" aria-hidden="true">›</span>
+        </button>
+        <div class="olink" aria-hidden="true"></div>
+        <button class="onode mgr" type="button" data-staff="bamtol">
+          <span class="oico" aria-hidden="true">🐾</span>
+          <span><b>총괄 실장 · 밤톨이</b><small>전체 지휘 · 매일 브리핑 · 메일 감시</small></span>
+          <span class="ogo" aria-hidden="true">›</span>
+        </button>
+        <div class="olink" aria-hidden="true"></div>
+        <div class="tsum"><span>3개 팀 · AI 직원 7명</span></div>
+        <div class="teams">
+
+          <div class="team t-content">
+            <div class="team-h"><em aria-hidden="true">🎬</em>콘텐츠 팀<span>3명</span></div>
+            <button class="tm" type="button" data-staff="writer">
+              <span class="ti2" aria-hidden="true">✍️</span>
+              <span><b>작가</b><small>1분잡학 · 개글개글 · 블로그 대본 &amp; 팩트체크</small></span>
+              <span class="go" aria-hidden="true">›</span>
+            </button>
+            <button class="tm" type="button" data-staff="pd">
+              <span class="ti2" aria-hidden="true">🎥</span>
+              <span><b>영상 PD</b><small>쇼츠 · 썸네일 · 프사 · 배너 제작</small></span>
+              <span class="go" aria-hidden="true">›</span>
+            </button>
+            <button class="tm" type="button" data-staff="inspector">
+              <span class="ti2" aria-hidden="true">🔎</span>
+              <span><b>검수관</b><small>자막 깨짐 · 안전영역 · 유튜브 업로드 체크</small></span>
+              <span class="go" aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <div class="team t-dev">
+            <div class="team-h"><em aria-hidden="true">💻</em>개발 팀<span>2명</span></div>
+            <button class="tm" type="button" data-staff="vibecoder">
+              <span class="ti2" aria-hidden="true">⌨️</span>
+              <span><b>바이브코더</b><small>gift-3sec.vercel.app · 게임 · 대시보드 제작</small></span>
+              <span class="go" aria-hidden="true">›</span>
+            </button>
+            <button class="tm" type="button" data-staff="qa">
+              <span class="ti2" aria-hidden="true">🧪</span>
+              <span><b>QA 검사관</b><small>모바일 화면 · 링크 · 작동 테스트</small></span>
+              <span class="go" aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <div class="team t-money">
+            <div class="team-h"><em aria-hidden="true">💰</em>수익/영업 팀<span>2명</span></div>
+            <button class="tm" type="button" data-staff="hunter">
+              <span class="ti2" aria-hidden="true">🎯</span>
+              <span><b>헌터</b><small>매일 무료 경품(163건) · 체험단(96건) · 공모전 발굴</small></span>
+              <span class="go" aria-hidden="true">›</span>
+            </button>
+            <button class="tm" type="button" data-staff="marketer">
+              <span class="ti2" aria-hidden="true">📣</span>
+              <span><b>마케터</b><small>스레드 · 쇼츠 홍보 · 제휴 링크 연결</small></span>
+              <span class="go" aria-hidden="true">›</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="en">SNAPSHOT</span><h2>오늘의 회사 한 장</h2></div>
+      <div class="snap">
+        <div class="srow"><span class="si" aria-hidden="true">🎬</span><div class="st"><b>왜그래? 1분잡학</b><span>공개 18편 · 오늘 17·18·19편 완료 · 매일 17:30 3편</span></div><span class="sv">18편</span></div>
+        <div class="srow"><span class="si" aria-hidden="true">🐸</span><div class="st"><b>개글개글</b><span>공개 1편 · 6초 얼굴 인증 최종 승인 · 매일 09:30 확인</span></div><span class="sv">1편</span></div>
+        <div class="srow"><span class="si" aria-hidden="true">📺</span><div class="st"><b>7개 채널</b><span>기본 세팅 완료 · 프사·배너 14종 제작 완료</span></div><span class="sv">7개</span></div>
+        <div class="srow"><span class="si" aria-hidden="true">🧰</span><div class="st"><b>웹서비스 &amp; 게임</b><span>딱! 3초 선물 추천소 · 냥냥 분식 &amp; 카페 · 전설의 도트 대장간 · 짱구 메모장</span></div><span class="sv">4개</span></div>
+        <div class="srow"><span class="si" aria-hidden="true">🎁</span><div class="st"><b>응모 · 체험단 · 공모전</b><span>무료 경품 163건(오늘 +9) · 리뷰노트 96건 · 공모전 영상 2편</span></div><span class="sv">163건</span></div>
+      </div>
+      <div class="jumps">
+        <button class="btn wide" type="button" data-jump="ops">🎬 운영 탭 →</button>
+        <button class="btn wide" type="button" data-jump="money">💰 수익 탭 →</button>
+        <button class="btn wide" type="button" data-jump="market">📈 시황 탭 →</button>
+        <button class="btn wide" type="button" data-jump="entry">🎁 응모 탭 →</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="hint">세빈 님이 12/16 18:53에 주문한 <b>'AI 사무실 + 통합 대시보드'</b>예요. 직원 카드를 누르면 지금 하는 일과 바로가기가 열려요.</div>
+      <div class="stamp">자료 기준 2026-12-16 18:55 KST · 유튜브 공개 채널 실측 · quests/treasure-hunt-events.json · 예약 실행 기록</div>
+    </footer>
+  </section>
+
   <!-- ══════════ 운영 ══════════ -->
-  <section class="panel on" id="tab-ops">
+  <section class="panel" id="tab-ops">
 
     <section class="desk with-side">
       <div class="desk-main">
@@ -424,14 +871,15 @@
       </div>
       <aside class="desk-side">
         <p class="sh">오늘 이렇게 돌았어요</p>
-        <div class="dsr"><b>5편</b><span>왜그래? 1분잡학 공개 업로드 (썸네일·고정 댓글까지)</span></div>
-        <div class="dsr"><b>1편</b><span>개글개글 첫 공개 — 월급날 vs 월말</span></div>
-        <div class="dsr"><b>+1</b><span>무료 경품 응모 — 누적 154건</span></div>
+        <div class="dsr"><b>3편</b><span>왜그래? 1분잡학 17·18·19편 공개 업로드 (썸네일·고정 댓글까지)</span></div>
+        <div class="dsr"><b>승인</b><span>개글개글 6초 얼굴 인증 최종 승인 — 댓글 고정·맞춤 썸네일 열림</span></div>
+        <div class="dsr"><b>+9</b><span>무료 경품 응모 — 누적 163건</span></div>
+        <div class="dsr"><b>14종</b><span>7개 채널 프사·배너 제작 완료</span></div>
       </aside>
       <div class="desk-grid">
         <div class="dbox"><span>가동 채널</span><b>2<small>/9</small></b></div>
-        <div class="dbox"><span>공개 영상</span><b>13<small>편</small></b></div>
-        <div class="dbox"><span>영상 조회수</span><b>215<small>회</small></b></div>
+        <div class="dbox"><span>공개 영상</span><b>19<small>편</small></b></div>
+        <div class="dbox"><span>왜그래 구독자</span><b>5<small>명</small></b></div>
       </div>
     </section>
 
@@ -439,16 +887,17 @@
       <div class="sec-h"><span class="en">TODAY</span><h2>오늘 끝낸 일</h2></div>
       <div class="card">
         <div class="today">
-          <div class="tline"><em>✓</em><div><b>왜그래? 1분잡학</b> — 11·8·9·10·12편 <b>5편 공개 업로드</b> (썸네일·고정 댓글까지)</div></div>
-          <div class="tline"><em>✓</em><div><b>개글개글</b> — 「월급날 vs 월말」 <b>1편 공개</b>, 1탄은 요청대로 삭제</div></div>
-          <div class="tline"><em>✓</em><div><b>6초 얼굴 인증</b> — 왜그래 승인 완료 ✅ / 개글개글 검토 중 ⏳</div></div>
-          <div class="tline"><em>✓</em><div><b>경품 응모 154건</b> · 아침 시황 영상 · 쇼핑 쇼츠 1편</div></div>
+          <div class="tline"><em>✓</em><div><b>왜그래? 1분잡학</b> — 17편 전기요금 · 18편 이어폰 줄 · 19편 맥주병 <b>3편 공개 업로드</b> (맞춤 썸네일·고정 댓글까지)</div></div>
+          <div class="tline"><em>✓</em><div><b>개글개글</b> — <b>6초 얼굴 인증 최종 승인</b> ✅ 댓글 고정·맞춤 썸네일·한도가 열렸어요 (공개 1편 · 조회 74회)</div></div>
+          <div class="tline"><em>✓</em><div><b>7개 채널</b> — 설명·키워드·카테고리 <b>기본 세팅 완료</b>, 프사·배너 <b>14종 제작</b> (폰 유튜브 앱에서 넣으면 끝!)</div></div>
+          <div class="tline"><em>✓</em><div><b>딱! 3초 선물 추천소</b> — 도트 리디자인 → <b>gift-3sec.vercel.app</b> 깔끔 주소 + 17.5초 홍보 쇼츠</div></div>
+          <div class="tline"><em>✓</em><div><b>무료 경품 9건 추가</b> → 누적 163건 · 발표 확인 7건 (질병관리청·K-공감 낙첨)</div></div>
         </div>
       </div>
     </section>
 
     <section class="sec">
-      <div class="sec-h"><span class="en">CHANNELS</span><h2>채널 2개 가동 · 7개 대기</h2></div>
+      <div class="sec-h"><span class="en">CHANNELS</span><h2>채널 2개 영상 가동 · 7개 세팅 완료</h2></div>
 
       <article class="card">
         <div class="ch-top">
@@ -456,22 +905,22 @@
           <div class="ch-body">
             <h3>왜그래? 1분잡학 <span class="badge live"><i></i>가동 중</span></h3>
             <div class="handle">@waegeurae1min · choisebin1001@gmail.com</div>
-            <p class="sub">궁금한 건 40초에 끝내는 잡학 쇼츠 (경제 + 생활 잡학)</p>
+            <p class="sub">궁금한 건 40초에 끝내는 잡학 쇼츠 (경제·뉴스 + 생활 잡학)</p>
           </div>
         </div>
         <div class="stats3">
-          <div><span>구독자</span><b>3</b></div>
-          <div><span>공개</span><b>12<small>편</small></b></div>
-          <div><span>조회수</span><b>195</b></div>
+          <div><span>구독자</span><b>5</b></div>
+          <div><span>공개</span><b>18<small>편</small></b></div>
+          <div><span>오늘 올림</span><b>3<small>편</small></b></div>
         </div>
         <div class="prog">
-          <div class="prog-lbl"><span>수익화까지 구독자</span><b>3</b><span class="goal">목표 1,000명</span></div>
-          <div class="gauge"><i style="width:1.5%"></i></div>
+          <div class="prog-lbl"><span>수익화까지 구독자</span><b>5</b><span class="goal">목표 1,000명</span></div>
+          <div class="gauge"><i style="width:0.5%"></i></div>
         </div>
-        <p class="note">✅ 6초 얼굴 인증 <b>승인</b> — 맞춤 썸네일·고정 댓글·일일 한도 다 열렸어요<br>📅 <b>매일 17:30</b> 경제 1~2편 + 잡학 1~2편 자동 제작·업로드</p>
+        <p class="note">✅ 6초 얼굴 인증 <b>승인</b> — 맞춤 썸네일·고정 댓글·일일 한도 열림<br>📅 <b>매일 17:30</b> 3편 자동 제작·업로드 (예약 17:35 실행)<br>📌 오늘: 17편 전기요금 · 18편 이어폰 줄 · 19편 맥주병</p>
         <div class="acts">
           <a class="btn wide" href="https://www.youtube.com/@waegeurae1min/shorts">채널 열기 ↗</a>
-          <a class="btn pri wide" href="prompt:콘텐츠 공장 대시보드에서 왜그래 3편 더 만들어서 올려줘">3편 더 →</a>
+          <a class="btn pri wide" href="prompt:최세빈 컴퍼니 대시보드에서 왜그래 1분잡학 3편 더 만들어서 올려줘">3편 더 →</a>
         </div>
       </article>
 
@@ -485,78 +934,110 @@
           </div>
         </div>
         <div class="stats3">
-          <div><span>구독자</span><b>1</b></div>
           <div><span>공개</span><b>1<small>편</small></b></div>
-          <div><span>조회수</span><b>20</b></div>
+          <div><span>조회수</span><b>74<small>회</small></b></div>
+          <div><span>얼굴 인증</span><b>승인</b></div>
         </div>
         <div class="prog">
-          <div class="prog-lbl"><span>6초 얼굴 인증</span><b>검토 중</b><span class="goal">보통 24시간</span></div>
-          <div class="gauge"><i style="width:55%"></i></div>
+          <div class="prog-lbl"><span>6초 얼굴 인증</span><b>최종 승인 ✅</b><span class="goal">고급 기능 사용 설정됨</span></div>
+          <div class="gauge"><i style="width:100%"></i></div>
         </div>
-        <p class="note">⏳ 승인되면 <b>댓글 고정 · 맞춤 썸네일 · 한도 증가</b>가 열려요<br>🎬 현재 공개: 「[웃참 시리즈 1] 월급날 vs 월말」 (0:23)</p>
+        <p class="note">✅ 승인으로 <b>댓글 고정·맞춤 썸네일·한도</b>가 열렸어요<br>📅 <b>매일 09:30</b> 아침 영상 확인 루틴 — OK하면 업로드<br>🎬 공개: 「[웃참 시리즈 1] 월급날 vs 월말」</p>
         <div class="acts">
           <a class="btn wide" href="https://www.youtube.com/@gaegeulstudio/shorts">채널 열기 ↗</a>
-          <a class="btn pri wide" href="prompt:콘텐츠 공장 대시보드에서 개글개글 2편 만들어줘">2편 만들기 →</a>
+          <a class="btn pri wide" href="prompt:최세빈 컴퍼니 대시보드에서 개글개글 2편 만들어줘">2편 만들기 →</a>
         </div>
       </article>
 
-      <div class="sec-h" style="margin-top:20px"><span class="en">OPENING SOON</span><h2>아직 안 연 채널 7개</h2></div>
+      <div class="sec-h" style="margin-top:20px"><span class="en">7 CHANNELS READY</span><h2>7개 채널 — 세팅 완료</h2></div>
       <div class="waitlist">
-        <div class="wrow"><span class="wslot">01</span><div class="wmain"><b>새벽 세시</b><span>@saebyeok3si · 공포 괴담 · 주 3회 밤 11시</span></div></div>
-        <div class="wrow"><span class="wslot">04</span><div class="wmain"><b>폰꿀팁 30초</b><span>@phone30sec · 스마트폰·AI 꿀팁</span></div></div>
-        <div class="wrow"><span class="wslot">05</span><div class="wmain"><b>주말어디가</b><span>@jumaleodiga · 국내 당일·1박 여행</span></div></div>
-        <div class="wrow"><span class="wslot">06</span><div class="wmain"><b>썸의 온도</b><span>@sseomtemp · 연애 심리</span></div></div>
-        <div class="wrow"><span class="wslot">07</span><div class="wmain"><b>오늘뭐먹지 연구소</b><span>@oneulfoodlab · 음식·메뉴 고민</span></div></div>
-        <div class="wrow"><span class="wslot">08</span><div class="wmain"><b>5분 애니</b><span>@5minani · 애니 요약</span></div></div>
-        <div class="wrow"><span class="wslot">09</span><div class="wmain"><b>5분 영화</b><span>@5minmovie1 · 영화 요약</span></div></div>
+        <a class="wrow" href="https://www.youtube.com/@saebyeok3si_kr"><span class="wslot">01</span><div class="wmain"><b>새벽 세시</b><span>@saebyeok3si_kr · 공포 괴담 · 주 3회 밤 11시</span></div><span class="vgo">↗</span></a>
+        <a class="wrow" href="https://www.youtube.com/@jumaleodiga"><span class="wslot">04</span><div class="wmain"><b>주말어디가</b><span>@jumaleodiga · 국내 당일·1박 여행</span></div><span class="vgo">↗</span></a>
+        <a class="wrow" href="https://www.youtube.com/@phone30sec"><span class="wslot">05</span><div class="wmain"><b>폰꿀팁 30초</b><span>@phone30sec · 스마트폰·AI 꿀팁</span></div><span class="vgo">↗</span></a>
+        <a class="wrow" href="https://www.youtube.com/@sseomtemp"><span class="wslot">06</span><div class="wmain"><b>썸의 온도</b><span>@sseomtemp · 연애 심리</span></div><span class="vgo">↗</span></a>
+        <a class="wrow" href="https://www.youtube.com/@oneulfoodlab"><span class="wslot">07</span><div class="wmain"><b>오늘뭐먹지 연구소</b><span>@oneulfoodlab · 음식·메뉴 고민</span></div><span class="vgo">↗</span></a>
+        <a class="wrow" href="https://www.youtube.com/@5minanime_kr"><span class="wslot">08</span><div class="wmain"><b>5분 애니</b><span>@5minanime_kr · 애니 요약</span></div><span class="vgo">↗</span></a>
+        <a class="wrow" href="https://www.youtube.com/@5minmovie_kr"><span class="wslot">09</span><div class="wmain"><b>5분 영화</b><span>@5minmovie_kr · 영화 요약</span></div><span class="vgo">↗</span></a>
       </div>
-      <p class="note" style="margin:10px 2px 0">개설하려면 <b>6초 얼굴 인증</b>이 한 번 더 필요해요. 개글개글 인증이 승인되면 이어서 열 수 있어요.</p>
+      <p class="note" style="margin:10px 2px 0">설명·키워드 10개·카테고리·한국어까지 <b>기본 세팅 완료</b>. <b>프사·배너 14종</b>은 제작해서 보내 드렸어요 — 폰 유튜브 앱 → 채널 보기 → 연필 아이콘에서 넣으면 끝!</p>
     </section>
 
     <section class="sec">
-      <div class="sec-h"><span class="en">VIDEOS</span><h2>올린 영상 13편</h2><span class="cnt">조회수 순서는 아래 표시</span></div>
+      <div class="sec-h"><span class="en">VIDEOS</span><h2>올린 영상 19편</h2><span class="cnt">왜그래 18 · 개글개글 1</span></div>
       <div class="vlist">
-        <a class="vrow" href="https://youtube.com/shorts/7K0YcD_Uiko"><span class="vep hot">EP<b>02</b></span><div class="vmain"><b>비행기 창문은 왜 동글까? 네모였으면 벌어진 일</b><span>93회 · 최고 기록</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/ijZPizzdNSM"><span class="vep">EP<b>12</b></span><div class="vmain"><b>금 한 돈 101만원 → 59만원? 한국은행은 13년 만에 샀다</b><span>19회 · 오늘 올림</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/jcM481butFM"><span class="vep">EP<b>06</b></span><div class="vmain"><b>콜라에 멘토스 넣으면 왜 폭발할까?</b><span>16회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/3Jra8ecR2Fo"><span class="vep">EP<b>03</b></span><div class="vmain"><b>고양이는 왜 상자를 좋아할까?</b><span>12회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/EYQtL6GQf3U"><span class="vep">EP<b>01</b></span><div class="vmain"><b>옆 사람 하품 보면 나도 하품? 진짜 이유 3가지</b><span>11회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/9ouTG3HNydg"><span class="vep">EP<b>09</b></span><div class="vmain"><b>엔화 19년 만에 최저, 100엔=816원!</b><span>11회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/DaBsCFKeTpU"><span class="vep">EP<b>11</b></span><div class="vmain"><b>천 원짜리 팔아도 수천억? 다이소가 돈 버는 이유</b><span>8회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/O0jUPSyaBE0"><span class="vep">EP<b>07</b></span><div class="vmain"><b>컴퓨터·폰 값 25% 폭등? '칩플레이션'</b><span>7회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/El73YZVbvJA"><span class="vep">EP<b>04</b></span><div class="vmain"><b>잠들기 직전에 몸이 움찔하는 이유</b><span>7회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/GApv5jvIEbc"><span class="vep">EP<b>08</b></span><div class="vmain"><b>환율 1,500원→1,300원인데 왜 물가는 그대로?</b><span>5회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/0cj4pHTVe-4"><span class="vep">EP<b>05</b></span><div class="vmain"><b>양치하고 귤 먹으면 왜 쓸까?</b><span>4회</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/3wZNo2fj2YM"><span class="vep">EP<b>10</b></span><div class="vmain"><b>과자 봉지 열어보니 질소만 한가득? 슈링크플레이션</b><span>2회 · 오늘 올림</span></div><span class="vgo">보기</span></a>
-        <a class="vrow" href="https://youtube.com/shorts/lt0oROBNqj8"><span class="vep">GE<b>01</b></span><div class="vmain"><b>개글개글 · [웃참 시리즈 1] 월급날 vs 월말</b><span>20회 · 개글개글 첫 영상</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/PH4boFQP-FM"><span class="vep hot">EP<b>19</b></span><div class="vmain"><b>맥주병은 왜 갈색일까? 투명병이면 벌어지는 일</b><span>오늘 올림 · 과학</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/oj7TYTCI_gs"><span class="vep hot">EP<b>18</b></span><div class="vmain"><b>이어폰 줄은 왜 주머니에서 매듭질까? 46cm 법칙</b><span>오늘 올림 · 과학</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/CzPAL6rs2Og"><span class="vep hot">EP<b>17</b></span><div class="vmain"><b>다음 주 전기요금 발표, 사실 오를 수가 없어요</b><span>오늘 올림 · 경제</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/GzbaudKwDS0"><span class="vep">EP<b>15</b></span><div class="vmain"><b>공짜는 공짜가 아니다? 0원에 속는 뇌의 정체</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/HYd2IlYxdX8"><span class="vep">EP<b>14</b></span><div class="vmain"><b>아침에 키가 2cm 커진다? 우주에선 5cm 넘게 큰다</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/mASFt6eYg2U"><span class="vep">EP<b>13</b></span><div class="vmain"><b>원두값 19% 폭락했는데 커피값은 왜 또 올랐을까?</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/ijZPizzdNSM"><span class="vep">EP<b>12</b></span><div class="vmain"><b>금 한 돈 101만원 → 59만원? 한국은행은 13년 만에 샀다</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/DaBsCFKeTpU"><span class="vep">EP<b>11</b></span><div class="vmain"><b>천 원짜리 팔아도 수천억? 다이소가 돈 버는 이유</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/3wZNo2fj2YM"><span class="vep">EP<b>10</b></span><div class="vmain"><b>과자 봉지 열어보니 질소만 한가득? 슈링크플레이션</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/9ouTG3HNydg"><span class="vep">EP<b>09</b></span><div class="vmain"><b>엔화 19년 만에 최저, 100엔=816원!</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/GApv5jvIEbc"><span class="vep">EP<b>08</b></span><div class="vmain"><b>환율 1,500원→1,300원인데 왜 물가는 그대로?</b><span>12/15 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/O0jUPSyaBE0"><span class="vep">EP<b>07</b></span><div class="vmain"><b>컴퓨터·폰 값 25% 폭등? '칩플레이션'</b><span>12/14 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/jcM481butFM"><span class="vep">EP<b>06</b></span><div class="vmain"><b>콜라에 멘토스 넣으면 왜 폭발할까?</b><span>12/14 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/0cj4pHTVe-4"><span class="vep">EP<b>05</b></span><div class="vmain"><b>양치하고 귤 먹으면 왜 쓸까?</b><span>12/14 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/El73YZVbvJA"><span class="vep">EP<b>04</b></span><div class="vmain"><b>잠들기 직전에 몸이 움찔하는 이유</b><span>12/14 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/3Jra8ecR2Fo"><span class="vep">EP<b>03</b></span><div class="vmain"><b>고양이는 왜 상자를 좋아할까?</b><span>12/14 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/7K0YcD_Uiko"><span class="vep">EP<b>02</b></span><div class="vmain"><b>비행기 창문은 왜 동글까? 네모였으면 벌어진 일</b><span>12/14 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/EYQtL6GQf3U"><span class="vep">EP<b>01</b></span><div class="vmain"><b>옆 사람 하품 보면 나도 하품? 진짜 이유 3가지</b><span>12/14 공개</span></div><span class="vgo">보기</span></a>
+        <a class="vrow" href="https://youtube.com/shorts/lt0oROBNqj8"><span class="vep">GE<b>01</b></span><div class="vmain"><b>개글개글 · [웃참 시리즈 1] 월급날 vs 월말</b><span>개글개글 1편 · 조회 74회</span></div><span class="vgo">보기</span></a>
       </div>
     </section>
 
     <section class="sec">
-      <div class="sec-h"><span class="en">AUTOMATION</span><h2>알아서 도는 일정</h2><span class="cnt">6개</span></div>
-      <div class="arow" data-times="17:30" data-days="0,1,2,3,4,5,6">
-        <div class="atime">17:30<small>매일</small></div>
-        <div class="ainfo"><b>왜그래 3편 자동 제작·업로드</b><span>경제·뉴스 1~2편 + 잡학 1~2편 · 썸네일·고정 댓글까지</span></div>
-        <div class="anext">다음 <b class="next-at">—</b></div>
+      <div class="sec-h"><span class="en">WEB &amp; GAMES</span><h2>웹서비스 &amp; 게임</h2><span class="cnt">4개</span></div>
+      <div class="linkgrid">
+        <a class="linkcard" href="https://gift-3sec.vercel.app/" target="_blank" rel="noopener">
+          <span class="lc-ico" aria-hidden="true">🎁</span>
+          <span class="lc-t"><b>딱! 3초 선물 추천소</b><small>gift-3sec.vercel.app · 도트 선물 가게</small></span>
+          <span class="lc-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="linkcard" href="pickle://mini-app?id=eb152fa9-f2e7-4d41-b64d-c1ed858b5f0b">
+          <span class="lc-ico" aria-hidden="true">🐱</span>
+          <span class="lc-t"><b>냥냥 분식 &amp; 카페</b><small>미니앱 · 고양이 분식집·카페 운영 게임</small></span>
+          <span class="lc-go" aria-hidden="true">→</span>
+        </a>
+        <a class="linkcard" href="pickle://mini-app?id=bf29877f-b361-4824-8162-d9963e5ae71a">
+          <span class="lc-ico" aria-hidden="true">⚒️</span>
+          <span class="lc-t"><b>전설의 도트 대장간</b><small>미니앱 · 망치 두드려 검 제작</small></span>
+          <span class="lc-go" aria-hidden="true">→</span>
+        </a>
+        <a class="linkcard" href="https://fw5shyctwp-stack.github.io/sinchan-memo/" target="_blank" rel="noopener">
+          <span class="lc-ico" aria-hidden="true">📝</span>
+          <span class="lc-t"><b>짱구 메모장</b><small>fw5shyctwp-stack.github.io/sinchan-memo</small></span>
+          <span class="lc-go" aria-hidden="true">↗</span>
+        </a>
       </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="en">AUTOMATION</span><h2>알아서 도는 일정</h2><span class="cnt">8개</span></div>
       <div class="arow" data-times="08:40" data-days="1,2,3,4,5">
         <div class="atime">08:40<small>평일</small></div>
         <div class="ainfo"><b>애니 여선생님 주식 시황 영상</b><span>08:30 제작 시작 → 개장 전 세로 영상 배달</span></div>
         <div class="anext">다음 <b class="next-at">—</b></div>
       </div>
+      <div class="arow" data-times="09:30" data-days="0,1,2,3,4,5,6">
+        <div class="atime">09:30<small>매일</small></div>
+        <div class="ainfo"><b>개글개글 아침 영상 확인</b><span>새 3D 웃참 쇼츠 1편 제작 → 세빈 님 확인 OK 후 업로드</span></div>
+        <div class="anext">다음 <b class="next-at">—</b></div>
+      </div>
       <div class="arow" data-times="10:00" data-days="0,1,2,3,4,5,6">
         <div class="atime">10:00<small>매일</small></div>
-        <div class="ainfo"><b>쇼핑 쇼츠 1편</b><span>15초 AI 쇼핑 쇼츠 + naver.me 링크 (오늘: 메리노 울 양말)</span></div>
+        <div class="ainfo"><b>쇼핑 쇼츠 1편</b><span>15초 AI 쇼핑 쇼츠 + 스레드 세트 (마지막 편: 메리노 울 양말)</span></div>
         <div class="anext">다음 <b class="next-at">—</b></div>
       </div>
       <div class="arow" data-times="10:30" data-days="0,1,2,3,4,5,6">
         <div class="atime">10:30<small>매일</small></div>
-        <div class="ainfo"><b>앱테크 퀴즈 정답표</b><span>토스·카카오뱅크·신한·KB·하나·케이뱅크·NH·H.Point·모니모·캐시워크</span></div>
+        <div class="ainfo"><b>앱테크 정답표 · 10초 컷 이벤트</b><span>토스·카카오뱅크·신한·KB·하나·케이뱅크·NH·H.Point·모니모·캐시워크 + 현금·기프티콘</span></div>
         <div class="anext">다음 <b class="next-at">—</b></div>
       </div>
       <div class="arow" data-times="11:00" data-days="0,1,2,3,4,5,6">
         <div class="atime">11:00<small>매일</small></div>
-        <div class="ainfo"><b>무료 경품 응모 순회</b><span>공공기관·지자체·공기업 퀴즈·설문 자동 응모</span></div>
+        <div class="ainfo"><b>무료 경품 응모 순회</b><span>공공기관·지자체·공기업 퀴즈·설문 자동 응모 (오늘은 저녁 대체 실행)</span></div>
         <div class="anext">다음 <b class="next-at">—</b></div>
       </div>
       <div class="arow" data-times="14:30,18:30" data-days="0,1,2,3,4,5,6">
@@ -564,12 +1045,22 @@
         <div class="ainfo"><b>설문 길드 순회</b><span>14개 패널 — 지금은 PASS 본인인증 대기로 멈춤</span></div>
         <div class="anext">다음 <b class="next-at">—</b></div>
       </div>
+      <div class="arow" data-times="17:30" data-days="0,1,2,3,4,5,6">
+        <div class="atime">17:30<small>매일</small></div>
+        <div class="ainfo"><b>왜그래 3편 자동 제작·업로드</b><span>경제·뉴스 1~2편 + 잡학 1~2편 · 썸네일·고정 댓글까지 (예약 17:35 실행)</span></div>
+        <div class="anext">다음 <b class="next-at">—</b></div>
+      </div>
+      <div class="arow" data-times="20:00" data-days="0,1,2,3,4,5,6">
+        <div class="atime">20:00<small>매일</small></div>
+        <div class="ainfo"><b>데일리 해외축구 분석</b><span>그날 밤 주요 경기 부상·라인업·폼 분석 → 데일리 축구 퀘스트</span></div>
+        <div class="anext">다음 <b class="next-at">—</b></div>
+      </div>
     </section>
 
     <footer class="foot">
       <div class="hint">숫자가 바뀌었으면 이 버튼으로 알려 주세요. 제가 최신 수치로 다시 채워 넣어요.</div>
-      <a class="btn pri" href="prompt:콘텐츠 공장 대시보드 숫자 최신으로 업데이트해줘">숫자 최신으로 업데이트해줘 →</a>
-      <div class="stamp">자료 기준 2026-12-15 17:10 KST · 유튜브 공개 채널 실측(동영상 12개·구독자 3명) + 리뷰노트·블로그·공모주 기록</div>
+      <a class="btn pri" href="prompt:최세빈 컴퍼니 대시보드 숫자 최신으로 업데이트해줘">숫자 최신으로 업데이트해줘 →</a>
+      <div class="stamp">자료 기준 2026-12-16 18:55 KST · 유튜브 공개 채널 실측(왜그래 18편·구독자 5명·개글개글 74회) · 예약 실행 · quests/treasure-hunt-events.json</div>
     </footer>
   </section>
 
@@ -595,12 +1086,12 @@
         <div class="stats3">
           <div><span>원고료</span><b>5<small>만원</small></b></div>
           <div><span>마감</span><b>1/15</b></div>
-          <div><span>남은 날</span><b>D-31</b></div>
+          <div><span>남은 날</span><b>D-30</b></div>
         </div>
         <p class="note">가는 길: <b>카톡 채널로 상담 예약</b> → 방문 보험점검(30분) → 글 발행 → 리뷰 등록<br>지금 상태: <b class="badge wait" style="font-size:14px">상담 예약 전</b> — 이 한 통이 5만 원을 여는 열쇠예요.</p>
         <div class="acts">
           <a class="btn coral wide" href="https://pf.kakao.com/_zfkjX">밸류브릿지 카톡 열기 ↗</a>
-          <a class="btn wide" href="prompt:콘텐츠 공장 대시보드에서 밸류브릿지 상담 문구 다시 보내줘">상담 문구 다시 →</a>
+          <a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 밸류브릿지 상담 문구 다시 보내줘">상담 문구 다시 →</a>
         </div>
       </article>
     </section>
@@ -619,22 +1110,22 @@
         <p class="note">발표 <b>12/22~23</b> — 95건 결과가 한꺼번에 나와요. 미블 1건 신청(선정 0), 레뷰는 본인인증 전이라 아직 못 넣었어요.</p>
         <div class="acts">
           <a class="btn wide" href="https://reviewnote.co.kr">리뷰노트 열기 ↗</a>
-          <a class="btn wide" href="prompt:콘텐츠 공장 대시보드에서 리뷰노트 발표 결과 확인해줘">발표 확인 →</a>
+          <a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 리뷰노트 발표 결과 확인해줘">발표 확인 →</a>
         </div>
       </article>
 
       <article class="card">
         <h3>유튜브 수익창출 <span class="badge wait">기준까지 멀어요</span></h3>
-        <p class="sub">왜그래? 1분잡학 — 12편 공개 · 28일 조회수 115회 · 구독자 3명</p>
+        <p class="sub">왜그래? 1분잡학 18편 · 구독자 5명 + 개글개글 1편 공개</p>
         <div class="prog">
-          <div class="prog-lbl"><span>구독자</span><b>3</b><span class="goal">1,000명</span></div>
-          <div class="gauge"><i style="width:1.5%"></i></div>
+          <div class="prog-lbl"><span>왜그래 구독자</span><b>5</b><span class="goal">목표 1,000명</span></div>
+          <div class="gauge"><i style="width:0.5%"></i></div>
         </div>
         <div class="prog">
-          <div class="prog-lbl"><span>쇼츠 90일 조회수</span><b>215</b><span class="goal">1,000만 회</span></div>
-          <div class="gauge"><i style="width:1.5%"></i></div>
+          <div class="prog-lbl"><span>공개 영상</span><b>19편</b><span class="goal">매일 3편씩 쌓는 중</span></div>
+          <div class="gauge"><i style="width:100%"></i></div>
         </div>
-        <p class="note">게이지는 아직 바닥이에요. 다만 <b>맞춤 썸네일·고정 댓글·한도</b>는 인증 승인으로 이미 열렸고, 매일 3편씩 쌓는 중이에요.</p>
+        <p class="note">게이지는 아직 바닥이에요. 다만 <b>6초 얼굴 인증 승인</b>으로 맞춤 썸네일·고정 댓글·한도가 열렸고, 12/14 시작 3일 만에 <b>19편</b>을 쌓았어요.</p>
         <div class="acts"><a class="btn wide" href="https://www.youtube.com/@waegeurae1min/shorts">채널 열기 ↗</a></div>
       </article>
 
@@ -646,18 +1137,18 @@
           <div><span>누적 방문</span><b>653</b></div>
           <div><span>이웃</span><b>34</b></div>
         </div>
-        <p class="note">쇼핑 커넥트 링크 <b>7개</b> 발급 완료 · 판매 나면 <b>8~18%</b> 수수료<br>다 써 둔 <b>대기 원고 7편</b>이 로그인 벽에 막혀 있어요. 실업급여 기간이라 수익 신청은 꺼 둔 상태예요.</p>
+        <p class="note">쇼핑 커넥트 링크 <b>7개</b> 발급 완료 · 판매 나면 <b>8~18%</b> 수수료 (블로그 지표는 12/15 기준)<br>다 써 둔 <b>대기 원고 7편</b>이 로그인 벽에 막혀 있어요. 실업급여 기간이라 수익 신청은 꺼 둔 상태예요.</p>
         <div class="acts">
           <a class="btn wide" href="https://blog.naver.com/tpqls3011">블로그 열기 ↗</a>
-          <a class="btn wide" href="prompt:콘텐츠 공장 대시보드에서 블로그 대기 원고 7편 다시 보내줘">원고 7편 받기 →</a>
+          <a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 블로그 대기 원고 7편 다시 보내줘">원고 7편 받기 →</a>
         </div>
       </article>
 
       <article class="card">
         <h3>쇼핑 쇼츠 <span class="badge go">매일 제작 중</span></h3>
         <p class="sub">매일 10:00 1편 · 프로필 링크로 구매 유도</p>
-        <p class="note">오늘: <b>삭피엔스 메리노 울 양말 3켤레</b> (4,300원) — 링크 없는 노링크본까지 완성<br>구매가 일어나야 수수료가 붙는 구조라 <b>지금은 0원</b>이에요.</p>
-        <div class="acts"><a class="btn wide" href="prompt:콘텐츠 공장 대시보드에서 오늘 쇼핑 쇼츠 다시 보내줘">오늘 것 보기 →</a></div>
+        <p class="note">마지막 편: <b>삭피엔스 메리노 울 양말 3켤레</b> (12/15 · 4,300원)<br>다음 편은 <b>네이버 쇼핑 커넥트 로그인</b>으로 새 링크를 발급해야 이어져요. 구매가 일어나야 수수료가 붙는 구조라 <b>지금은 0원</b>이에요.</p>
+        <div class="acts"><a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 오늘 쇼핑 쇼츠 다시 보내줘">오늘 것 보기 →</a></div>
       </article>
 
       <article class="card">
@@ -681,16 +1172,16 @@
       <div class="sec-h"><span class="en">THIS WEEK</span><h2>이번 주에 돈 되는 순서</h2></div>
       <div class="todo">
         <div class="ti"><span class="n">1</span><div class="tx"><b>밸류브릿지 카톡 상담 잡기</b><span>한 통이면 5만 원이 확정돼요. 마감 2027-01-15</span></div></div>
-        <div class="ti"><span class="n">2</span><div class="tx"><b>블로그 대기 원고 7편 올리기</b><span>폰에서 복붙으로 10분이면 1편 — 링크 7개가 살아나요</span></div></div>
-        <div class="ti"><span class="n">3</span><div class="tx"><b>12/22~23 리뷰노트 발표 확인</b><span>95건 결과 — 선정되면 원고료가 바로 붙어요</span></div></div>
-        <div class="ti"><span class="n">4</span><div class="tx"><b>12/17 엠디에스코리아 배정·환불</b><span>모의투자지만 공모주 감각 익히는 중</span></div></div>
+        <div class="ti"><span class="n">2</span><div class="tx"><b>12/17 엠디에스코리아 배정·환불 확인</b><span>모의투자지만 공모주 감각 익히는 중</span></div></div>
+        <div class="ti"><span class="n">3</span><div class="tx"><b>블로그 대기 원고 7편 올리기</b><span>폰에서 복붙으로 10분이면 1편 — 링크 7개가 살아나요</span></div></div>
+        <div class="ti"><span class="n">4</span><div class="tx"><b>12/22~23 리뷰노트 발표 확인</b><span>95건 결과 — 선정되면 원고료가 바로 붙어요</span></div></div>
       </div>
     </section>
 
     <footer class="foot">
       <div class="hint">수익이 새로 들어오면 여기 숫자를 바꿔 드릴게요.</div>
-      <a class="btn pri" href="prompt:콘텐츠 공장 대시보드 수익 칸 오늘 기준으로 다시 채워줘">수익 칸 새로고침 →</a>
-      <div class="stamp">자료 기준 2026-12-15 17:10 KST · 리뷰노트 내 체험단(선정 1·대기 95) · 블로그 공개 화면(653명·이웃 34) · 모의투자 기록</div>
+      <a class="btn pri" href="prompt:최세빈 컴퍼니 대시보드 수익 칸 오늘 기준으로 다시 채워줘">수익 칸 새로고침 →</a>
+      <div class="stamp">자료 기준 2026-12-16 18:55 KST · 리뷰노트 내 체험단(선정 1·대기 95) · 유튜브 실측(왜그래 18편·구독자 5명) · 블로그 12/15 화면 · 모의투자 기록</div>
     </footer>
   </section>
 
@@ -812,11 +1303,11 @@
 
     <section class="desk">
       <div class="desk-lbl"><s></s>무료 경품 누적 응모</div>
-      <div class="hero-num">154<small>건</small></div>
-      <p class="desk-meta">오늘 <b>제주관광공사 데이터 퀴즈</b> 1건 추가 — 만점 제출 완료 (발표 12/28)<br>매일 <b>11:00</b>에 새로 열린 무료 이벤트를 찾아 자동으로 넣어요.</p>
+      <div class="hero-num">163<small>건</small></div>
+      <p class="desk-meta">오늘 <b>9건 추가</b> — 전부 로그인·본인인증 없이 제출 완료<br>매일 <b>11:00</b>에 새로 열린 무료 이벤트를 찾아 자동으로 넣어요.</p>
       <div class="desk-grid">
-        <div class="dbox"><span>누적 응모</span><b>154<small>건</small></b></div>
-        <div class="dbox"><span>오늘 추가</span><b>1<small>건</small></b></div>
+        <div class="dbox"><span>누적 응모</span><b>163<small>건</small></b></div>
+        <div class="dbox"><span>오늘 추가</span><b>9<small>건</small></b></div>
         <div class="dbox"><span>체험단 신청</span><b>96<small>건</small></b></div>
       </div>
     </section>
@@ -827,14 +1318,14 @@
         <h3>매일 11:00 자동 순회 <span class="badge go">가동 중</span></h3>
         <p class="sub">공공기관·지자체·공기업·대기업의 무료 웹 퀴즈·만족도 조사만 넣어요.</p>
         <div class="stats3">
-          <div><span>누적 응모</span><b>154<small>건</small></b></div>
-          <div><span>찾아본 이벤트</span><b>159<small>건</small></b></div>
-          <div><span>조건 미달 제외</span><b>292<small>건</small></b></div>
+          <div><span>누적 응모</span><b>163<small>건</small></b></div>
+          <div><span>찾아본 이벤트</span><b>169<small>건</small></b></div>
+          <div><span>조건 미달 제외</span><b>327<small>건</small></b></div>
         </div>
-        <p class="note">오늘 추가: <b>제주관광공사 데이터 퀴즈</b> (2025 보고서 PDF 직접 확인해 5문항 만점) · 발표 12/28<br>오늘 발표분 5건은 공개 명단이 없어 <b>개별 문자 통보</b>만 와요.</p>
+        <p class="note">오늘 추가 9건: <b>에어코리아</b> · SH 청렴일보 · 산업연구원 · CBITV · 경기도농수산진흥원 · 한국수산자원공단 · 생물지기 · 상미당 · 달팽이 95호<br>오늘 발표 확인: 질병관리청·K-공감 <b>미당첨</b>, 나머지는 게시 전·개별 통보. 보류 <b>12건</b> (KNCAP EV5 503 — 12/22 마감)</p>
         <div class="acts">
-          <a class="btn wide" href="prompt:콘텐츠 공장 대시보드에서 지금 경품 한 번 더 돌려줘">한 번 더 돌리기 →</a>
-          <a class="btn wide" href="prompt:콘텐츠 공장 대시보드에서 경품 응모 현황 알려줘">현황 보기 →</a>
+          <a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 지금 경품 한 번 더 돌려줘">한 번 더 돌리기 →</a>
+          <a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 경품 응모 현황 알려줘">현황 보기 →</a>
         </div>
       </article>
     </section>
@@ -854,6 +1345,26 @@
     </section>
 
     <section class="sec">
+      <div class="sec-h"><span class="en">CONTEST</span><h2>공모전 영상 2편</h2><span class="cnt">완성 대기</span></div>
+      <article class="card">
+        <h3>제우스 · YBM <span class="badge mid">접수 보류</span></h3>
+        <p class="sub">영상은 이미 완성돼 있어요. 유튜브 공개 업로드와 사이트 접수만 남았어요.</p>
+        <div class="rows" style="margin-top:12px">
+          <div class="row">
+            <div class="nm"><b>제우스 AI디어 어워즈</b><span>shorts/zeus-aidea-awards-upload.mp4</span></div>
+            <div class="vl word hot">완성 대기</div>
+          </div>
+          <div class="row">
+            <div class="nm"><b>YBM 수능 영어 부스터 AI 영상 공모전</b><span>shorts/contest-ybm-booster.mp4</span></div>
+            <div class="vl word hot">완성 대기</div>
+          </div>
+        </div>
+        <p class="note">12/16 04:00 "멈춰" 요청으로 접수는 보류 중이에요. 다시 하실 때 말씀만 주세요.</p>
+        <div class="acts"><a class="btn pri wide" href="prompt:최세빈 컴퍼니 대시보드에서 제우스·YBM 공모전 영상 업로드하고 접수해줘">공모전 접수 진행 →</a></div>
+      </article>
+    </section>
+
+    <section class="sec">
       <div class="sec-h"><span class="en">GUILD</span><h2>설문 길드</h2></div>
       <article class="card">
         <h3>14개 패널 <span class="badge wait">본인인증에서 멈춤</span></h3>
@@ -861,10 +1372,10 @@
         <p class="note">쓰시는 통신사(<b>SKT / KT / LG U+ / 알뜰폰</b>)만 알려 주시면 14곳을 한 번에 다시 시작할 수 있어요.</p>
         <div class="acts">
           <div class="chips" style="margin-top:0">
-            <a class="chip" href="prompt:콘텐츠 공장 대시보드에서 설문 길드 다시 시작해줘 — 나는 SKT 써">SKT</a>
-            <a class="chip" href="prompt:콘텐츠 공장 대시보드에서 설문 길드 다시 시작해줘 — 나는 KT 써">KT</a>
-            <a class="chip" href="prompt:콘텐츠 공장 대시보드에서 설문 길드 다시 시작해줘 — 나는 LG U+ 써">LG U+</a>
-            <a class="chip" href="prompt:콘텐츠 공장 대시보드에서 설문 길드 다시 시작해줘 — 나는 알뜰폰 써">알뜰폰</a>
+            <a class="chip" href="prompt:최세빈 컴퍼니 대시보드에서 설문 길드 다시 시작해줘 — 나는 SKT 써">SKT</a>
+            <a class="chip" href="prompt:최세빈 컴퍼니 대시보드에서 설문 길드 다시 시작해줘 — 나는 KT 써">KT</a>
+            <a class="chip" href="prompt:최세빈 컴퍼니 대시보드에서 설문 길드 다시 시작해줘 — 나는 LG U+ 써">LG U+</a>
+            <a class="chip" href="prompt:최세빈 컴퍼니 대시보드에서 설문 길드 다시 시작해줘 — 나는 알뜰폰 써">알뜰폰</a>
           </div>
         </div>
       </article>
@@ -881,14 +1392,14 @@
           <span class="chip">케이뱅크</span><span class="chip">NH올원뱅크</span><span class="chip">H.Point</span>
           <span class="chip">모니모</span><span class="chip">캐시워크</span><span class="chip">비트버니</span>
         </div>
-        <div class="acts"><a class="btn pri wide" href="prompt:콘텐츠 공장 대시보드에서 오늘 앱테크 정답표 다시 보내줘">오늘 정답표 다시 →</a></div>
+        <div class="acts"><a class="btn pri wide" href="prompt:최세빈 컴퍼니 대시보드에서 오늘 앱테크 정답표 다시 보내줘">오늘 정답표 다시 →</a></div>
       </article>
     </section>
 
     <section class="sec">
       <div class="sec-h"><span class="en">CALENDAR</span><h2>발표 달력</h2></div>
       <div class="rows">
-        <div class="row"><div class="nm"><b>12/16 (수)</b><span>부산일자리정보망 만족도 · 할리스 150명</span></div><div class="vl word">발표</div></div>
+        <div class="row"><div class="nm"><b>12/16 (수)</b><span>부산일자리정보망 만족도 · 할리스 150명 (저녁~내일 확인)</span></div><div class="vl word">발표</div></div>
         <div class="row"><div class="nm"><b>12/17 (목)</b><span>영상물등급위원회 설문 · 네이버페이 1만 원 206명</span></div><div class="vl word">마감</div></div>
         <div class="row"><div class="nm"><b>12/17 (목)</b><span>엠디에스코리아 배정·환불 확인</span></div><div class="vl word">확인</div></div>
         <div class="row"><div class="nm"><b>12/21 (월)</b><span>영상물등급위원회 발표</span></div><div class="vl word">발표</div></div>
@@ -900,10 +1411,253 @@
 
     <footer class="foot">
       <div class="hint">응모는 <b>웹에서 끝나는 것만</b>, 마케팅 수신 동의는 선택일 때만 미체크, SNS 팔로우·댓글 인증은 빼고 넣고 있어요.</div>
-      <a class="btn pri" href="prompt:콘텐츠 공장 대시보드에서 경품 응모 한 번 더 돌려줘">한 번 더 응모 →</a>
-      <div class="stamp">자료 기준 2026-12-15 11:25 KST · quests/treasure-hunt-events.json (이벤트 159·응모 154·제외 292) · 리뷰노트 내 체험단</div>
+      <a class="btn pri" href="prompt:최세빈 컴퍼니 대시보드에서 경품 응모 한 번 더 돌려줘">한 번 더 응모 →</a>
+      <div class="stamp">자료 기준 2026-12-16 19:00 KST · quests/treasure-hunt-events.json (events 169 · entered 163 · excluded 327 · held 12) · 리뷰노트 내 체험단</div>
     </footer>
   </section>
+
+  <!-- 직원별 상세 카드 (시트에서 열림) -->
+  <div id="staffDetails" hidden>
+
+    <article id="detail-ceo" data-name="👑 최세빈 님" data-team="경영진 · 대표 (CEO)">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">최종 결정 · 수익 챙기기</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>'AI 사무실' 대시보드 열어 보고 결재하기</li>
+          <li>7개 채널 프사·배너 14종 폰 앱에서 넣기</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>18:53 — '최세빈 컴퍼니 AI 사무실 + 통합 대시보드' 주문</li>
+          <li>왜그래 17·18·19편 공개 완료 보고 확인</li>
+          <li>무료 경품 163건 완료 보고 확인</li>
+          <li>7개 채널 프사·배너 14종 받기</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 오늘 아침 브리핑 다시 보내줘">아침 브리핑 다시 →</a>
+          <a class="btn wide" href="https://www.youtube.com/@waegeurae1min/shorts">왜그래 채널 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-bamtol" data-name="🐾 총괄 실장 밤톨이" data-team="경영진 · 총괄 실장">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">전체 지휘 · 매일 브리핑 · 메일 감시</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>AI 사무실·통합 대시보드 제작 지휘 (Vercel 배포까지)</li>
+          <li>내일 09:30 개글개글 아침 확인 준비</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>아침 브리핑 — 네이버페이 4만 원 미납 · 구글 보안 경고 정리</li>
+          <li>왜그래 17·18·19편 공개 업로드 지휘</li>
+          <li>무료 경품 9건 추가 응모 완료 — 누적 163건</li>
+          <li>7개 채널 세팅 · 프사·배너 14종 점검, 개글개글 6초 인증 승인 확인</li>
+          <li>딱! 3초 선물 추천소 도트 리디자인 · Vercel 주소 오픈 확인</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="prompt:최세빈 컴퍼니 대시보드에서 오늘 아침 브리핑 다시 보내줘">아침 브리핑 다시 →</a>
+          <a class="btn wide" href="pickle://mini-app?id=19d77f45-c714-4768-b784-642383a4332a">🪙 데일리 골드 퀘스트</a>
+          <a class="btn wide" href="https://www.youtube.com/@waegeurae1min/shorts">왜그래 채널 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-writer" data-name="✍️ 작가" data-team="🎬 콘텐츠 팀">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">1분잡학 · 개글개글 · 블로그 대본 &amp; 팩트체크</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>내일 17:30 왜그래 3편 소재 고르기 (이미 다룬 주제 빼고)</li>
+          <li>블로그 대기 원고 7편 챙기기</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>17편 전기요금 — 연료비조정단가 18분기 연속 상한(+5원), 한전 부채 209조 6,000억</li>
+          <li>18편 이어폰 줄 — PNAS 2007, 46cm 미만은 거의 안 엉킴</li>
+          <li>19편 맥주병 — 홉 이소훔룰론 + 빛 → MBT, 리터당 1ng도 냄새</li>
+          <li>3편 모두 6컷 · 35~38초 · 첫 1초 결론 후킹</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="https://www.youtube.com/@waegeurae1min/shorts">왜그래 채널 ↗</a>
+          <a class="btn wide" href="https://blog.naver.com/tpqls3011">네이버 블로그 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-pd" data-name="🎥 영상 PD" data-team="🎬 콘텐츠 팀">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">쇼츠 · 썸네일 · 프사 · 배너 제작</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>차기 왜그래 3편 영상 대기</li>
+          <li>선물 추천소 홍보 쇼츠 전달 완료</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>왜그래 17·18·19편 제작 — 35~38초 · 6컷 · 주아체 말풍선</li>
+          <li>맞춤 커버 3장 제작</li>
+          <li>7개 채널 프사·배너 14종 고해상도 제작</li>
+          <li>'딱! 3초 선물 추천소' 홍보 쇼츠 17.5초 완성</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="https://gift-3sec.vercel.app/" target="_blank" rel="noopener">🎁 선물 추천소 ↗</a>
+          <a class="btn wide" href="https://www.youtube.com/@waegeurae1min/shorts">왜그래 채널 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-inspector" data-name="🔎 검수관" data-team="🎬 콘텐츠 팀">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">자막 깨짐 · 안전영역 · 유튜브 업로드 체크</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>내일 17:30 올라갈 3편 검수 대기</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>17·18·19편 검수 통과 — 공개 · 아동용 아님 · 교육 · 한국어 · AI 라벨 확인</li>
+          <li>맞춤 썸네일·고정 댓글 적용 확인</li>
+          <li>개글개글 6초 얼굴 인증 최종 승인 확인</li>
+          <li>프사·배너 14종 안전영역 미리보기 확인</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="https://www.youtube.com/@waegeurae1min/shorts">왜그래 채널 ↗</a>
+          <a class="btn wide" href="https://www.youtube.com/@gaegeulstudio/shorts">개글개글 채널 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-vibecoder" data-name="⌨️ 바이브코더" data-team="💻 개발 팀">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">gift-3sec.vercel.app · 게임 · 대시보드 제작</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>'최세빈 컴퍼니 AI 사무실' 대시보드 제작 중</li>
+          <li>Vercel 깔끔한 주소로 배포</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>'딱! 3초 선물 추천소' 도트 리디자인 — 94종 도트 아이콘 · 고양이 점원</li>
+          <li>https://gift-3sec.vercel.app/ 깔끔 주소 오픈</li>
+          <li>'냥냥 분식 &amp; 카페' · '전설의 도트 대장간' 미니앱 제작</li>
+          <li>짱구 메모장 운영 · 이 AI 사무실 대시보드 제작</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="https://gift-3sec.vercel.app/" target="_blank" rel="noopener">🎁 선물 추천소 ↗</a>
+          <a class="btn wide" href="pickle://mini-app?id=eb152fa9-f2e7-4d41-b64d-c1ed858b5f0b">🐱 냥냥 분식 &amp; 카페</a>
+          <a class="btn wide" href="pickle://mini-app?id=bf29877f-b361-4824-8162-d9963e5ae71a">⚒️ 전설의 도트 대장간</a>
+          <a class="btn wide" href="https://fw5shyctwp-stack.github.io/sinchan-memo/" target="_blank" rel="noopener">📝 짱구 메모장 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-qa" data-name="🧪 QA 검사관" data-team="💻 개발 팀">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">모바일 화면 · 링크 · 작동 테스트</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>AI 사무실 대시보드 390px 검수 중</li>
+          <li>탭 5개 · 직원 카드 클릭 · 가로 넘침 0 확인</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>선물 추천소 도트 리디자인 390px 화면 검수</li>
+          <li>94종 도트 아이콘 · 결과 화면 · 링크 확인</li>
+          <li>7개 채널 프사·배너 안전영역 확인</li>
+          <li>AI 사무실 대시보드 모바일 검수</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="https://gift-3sec.vercel.app/" target="_blank" rel="noopener">🎁 선물 추천소 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-hunter" data-name="🎯 헌터" data-team="💰 수익/영업 팀">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">매일 무료 경품(163건) · 체험단(96건) · 공모전 발굴</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>내일 11:00 무료 경품 순회 대기</li>
+          <li>KNCAP EV5 설문 503 해제 대기 (12/22 마감)</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>무료 경품 9건 추가 응모 → 누적 163건</li>
+          <li>발표 확인 7건 — 질병관리청·K-공감 낙첨, 나머지 게시 전</li>
+          <li>리뷰노트 체험단 96건 유지 (선정 1 · 대기 95, 12/22~23 발표)</li>
+          <li>공모전 영상 2편(제우스 AI디어 어워즈 · YBM 부스터) 완성 대기</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="pickle://mini-app?id=19d77f45-c714-4768-b784-642383a4332a">🪙 데일리 골드 퀘스트</a>
+          <a class="btn wide" href="https://reviewnote.co.kr">리뷰노트 열기 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail-marketer" data-name="📣 마케터" data-team="💰 수익/영업 팀">
+      <div class="sd-block"><h4><em>DUTY</em>담당 업무</h4><p class="sd-duty">스레드 · 쇼츠 홍보 · 제휴 링크 연결</p></div>
+      <div class="sd-block"><h4><em>NOW</em>지금 하는 일</h4>
+        <ul class="sd-list">
+          <li>선물 추천소 홍보 쇼츠·복붙 문구 전달</li>
+          <li>쿠팡 파트너스·쇼핑 커넥트 로그인 대기</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>TODAY</em>오늘 한 일 <small>12/16 (수)</small></h4>
+        <ul class="sd-list">
+          <li>선물 추천소 홍보 쇼츠 17.5초 + 복붙 문구 완성</li>
+          <li>쿠팡 파트너스 원격 로그인 차단 확인 — 폰에서 링크 발급 대기</li>
+          <li>쇼핑 쇼츠 다음 편 naver.me 링크 발급 대기</li>
+          <li>블로그·유튜브 제휴 동선 정리</li>
+        </ul>
+      </div>
+      <div class="sd-block"><h4><em>LINK</em>산출물 · 바로가기</h4>
+        <div class="acts">
+          <a class="btn wide" href="https://gift-3sec.vercel.app/" target="_blank" rel="noopener">🎁 선물 추천소 ↗</a>
+          <a class="btn wide" href="https://blog.naver.com/tpqls3011">네이버 블로그 ↗</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+
+  <!-- 직원 상세 시트 -->
+  <div class="sheet-wrap" id="sheetWrap" hidden>
+    <div class="sheet-back" aria-hidden="true"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-top">
+        <div class="sheet-id">
+          <span class="ava lg" id="sheetAva" aria-hidden="true"></span>
+          <div>
+            <span class="sd-team" id="sheetTeam"></span>
+            <h3 id="sheetTitle"></h3>
+          </div>
+        </div>
+        <button class="sheet-x" id="sheetX" type="button" aria-label="상세 카드 닫기">✕</button>
+      </div>
+      <div class="sd-body" id="sheetBody"></div>
+    </section>
+  </div>
 
 </main>
 
@@ -934,7 +1688,8 @@
     var icon = document.getElementById("themeIcon");
     if (icon) icon.textContent = modeLabels[m];
   }
-  document.getElementById("themeBtn").addEventListener("click", function(){
+  var themeBtn = document.getElementById("themeBtn");
+  if (themeBtn) themeBtn.addEventListener("click", function(){
     var cur = LS.sget("ui:theme","auto");
     var next = MODES[(MODES.indexOf(cur) + 1) % MODES.length];
     LS.sset("ui:theme", next);
@@ -945,6 +1700,55 @@
     if (mq.addEventListener) mq.addEventListener("change", applyTheme);
   }
   applyTheme();
+
+  /* ── 픽셀 아바타 ─────────────────────── */
+  var BASE = [
+    "...hhhhhh...",
+    "..hhhhhhhh..",
+    ".hhhhhhhhhh.",
+    ".hhsssssshh.",
+    ".hssssssssh.",
+    ".hsessssesh.",
+    ".hccsssscch.",
+    "..ssssssss..",
+    "...ssssss...",
+    "...bbbbbb...",
+    "..bbbbbbbb..",
+    ".sbbbbbbbbs.",
+    "..bbbbbbbb.."
+  ];
+  var SKIN = "#FFD8B5", EYE = "#241B13", CHEEK = "#FF9AA2";
+  var AVA = {
+    ceo:      {hair:"#2E2A3A", shirt:"#E8341F", over:[[3,0,1,1,"#FFD23F"],[5,0,2,1,"#FFD23F"],[8,0,1,1,"#FFD23F"],[3,1,6,1,"#FFC107"],[5,1,2,1,"#E8341F"]]},
+    bamtol:   {hair:"#B5702F", shirt:"#7FB800", over:[[2,0,2,2,"#B5702F"],[8,0,2,2,"#B5702F"],[2,1,1,1,"#F7A6C0"],[9,1,1,1,"#F7A6C0"]]},
+    writer:   {hair:"#5C3A21", shirt:"#0E9F8A", over:[[3,0,6,1,"#7C5CFF"],[2,1,8,1,"#8B6CFF"],[6,0,1,1,"#5B3FE0"],[10,8,1,3,"#F2B705"]]},
+    pd:       {hair:"#26232E", shirt:"#2C7BE5", over:[[2,1,8,1,"#22304A"],[1,2,1,1,"#22304A"],[10,2,1,1,"#22304A"],[0,6,1,3,"#22304A"],[11,6,1,3,"#22304A"],[0,7,1,1,"#22D3EE"],[11,7,1,1,"#22D3EE"]]},
+    inspector:{hair:"#4A2F1B", shirt:"#2E7D32", over:[[3,0,6,1,"#2E7D32"],[2,1,8,1,"#43A047"],[8,2,3,1,"#2E7D32"]]},
+    vibecoder:{hair:"#3B3B4F", shirt:"#22A06B", over:[[2,6,4,1,"#111111"],[6,6,4,1,"#111111"],[2,7,1,1,"#111111"],[5,7,1,1,"#111111"],[6,7,1,1,"#111111"],[9,7,1,1,"#111111"]]},
+    qa:       {hair:"#4A3B2A", shirt:"#1E88E5", over:[[3,0,6,1,"#1E88E5"],[2,1,8,1,"#42A5F5"],[8,2,3,1,"#1E88E5"]]},
+    hunter:   {hair:"#6B4A2B", shirt:"#F59E0B", over:[[1,4,10,1,"#E8341F"],[10,5,2,2,"#E8341F"]]},
+    marketer: {hair:"#FF7EB6", shirt:"#8B5CF6", over:[[1,1,3,1,"#FF3366"],[8,1,3,1,"#FF3366"],[5,0,2,1,"#FF3366"]]}
+  };
+  function avaSvg(key){
+    var a = AVA[key]; if (!a) return "";
+    var map = {h:a.hair, s:SKIN, e:EYE, c:CHEEK, b:a.shirt};
+    var out = "";
+    for (var r = 0; r < BASE.length; r++){
+      var row = BASE[r];
+      for (var x = 0; x < 12; x++){
+        var ch = row.charAt(x);
+        if (ch === ".") continue;
+        out += '<rect x="' + x + '" y="' + (r + 2) + '" width="1" height="1" fill="' + map[ch] + '"/>';
+      }
+    }
+    (a.over || []).forEach(function(o){
+      out += '<rect x="' + o[0] + '" y="' + o[1] + '" width="' + o[2] + '" height="' + o[3] + '" fill="' + o[4] + '"/>';
+    });
+    return '<svg viewBox="0 0 12 15" shape-rendering="crispEdges" focusable="false" aria-hidden="true">' + out + '</svg>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ava[data-ava]"), function(el){
+    el.innerHTML = avaSvg(el.getAttribute("data-ava"));
+  });
 
   /* ── 탭 ──────────────────────────────── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
@@ -966,18 +1770,75 @@
   tabs.forEach(function(t){
     t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab"), true); });
   });
-  var startTab = LS.sget("ui:tab", "ops");
-  if (!showTab(startTab, false)) showTab("ops", false);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"), function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-jump"), true); });
+  });
+  var startTab = LS.sget("ui:tab", "office");
+  if (!showTab(startTab, false)) showTab("office", false);
+
+  /* ── 직원 상세 시트 ─────────────────── */
+  var sheetWrap = document.getElementById("sheetWrap");
+  var sheet = sheetWrap ? sheetWrap.querySelector(".sheet") : null;
+  var sheetBody = document.getElementById("sheetBody");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var sheetTeam = document.getElementById("sheetTeam");
+  var sheetAva = document.getElementById("sheetAva");
+  var sheetX = document.getElementById("sheetX");
+  var lastFocus = null;
+
+  function openStaff(key){
+    var tpl = document.getElementById("detail-" + key);
+    if (!tpl || !sheetWrap) return;
+    lastFocus = document.activeElement;
+    sheetTitle.textContent = tpl.getAttribute("data-name") || "";
+    sheetTeam.textContent = tpl.getAttribute("data-team") || "";
+    sheetBody.innerHTML = tpl.innerHTML;
+    var src = document.querySelector('.unit .ava[data-ava="' + key + '"]') || document.querySelector('.ava[data-ava="' + key + '"]');
+    sheetAva.innerHTML = src ? src.innerHTML : "";
+    sheetWrap.hidden = false;
+    sheetWrap.classList.add("open");
+    root.classList.add("modal-open");
+    if (sheet) sheet.scrollTop = 0;
+    if (sheetX) sheetX.focus({preventScroll:true});
+  }
+  function closeStaff(){
+    if (!sheetWrap || !sheetWrap.classList.contains("open")) return;
+    sheetWrap.classList.remove("open");
+    sheetWrap.hidden = true;
+    root.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-staff]"), function(el){
+    el.addEventListener("click", function(){ openStaff(el.getAttribute("data-staff")); });
+  });
+  if (sheetX) sheetX.addEventListener("click", closeStaff);
+  if (sheetWrap){
+    var back = sheetWrap.querySelector(".sheet-back");
+    if (back) back.addEventListener("click", closeStaff);
+  }
+  document.addEventListener("keydown", function(e){
+    if (!sheetWrap || !sheetWrap.classList.contains("open")) return;
+    if (e.key === "Escape"){ closeStaff(); return; }
+    if (e.key === "Tab"){
+      var f = sheet ? Array.prototype.slice.call(sheet.querySelectorAll('button, a[href]')) : [];
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
 
   /* ── 다음 송출 ───────────────────────── */
   var EVENTS = [
-    {h:17, m:30, days:null, name:"왜그래 3편 자동 제작", ch:"왜그래? 1분잡학"},
     {h:8,  m:40, days:[1,2,3,4,5], name:"애니 여선생님 시황 영상", ch:"아침 브리핑"},
+    {h:9,  m:30, days:null, name:"개글개글 아침 영상 확인", ch:"개글개글"},
     {h:10, m:0,  days:null, name:"쇼핑 쇼츠 1편", ch:"네이버 쇼핑 커넥트"},
-    {h:10, m:30, days:null, name:"앱테크 정답표", ch:"매일 10:30"},
+    {h:10, m:30, days:null, name:"앱테크 정답표 · 10초 컷 이벤트", ch:"매일 10:30"},
     {h:11, m:0,  days:null, name:"무료 경품 응모 순회", ch:"보물찾기"},
     {h:14, m:30, days:null, name:"설문 길드 1차 순회", ch:"설문 길드"},
-    {h:18, m:30, days:null, name:"설문 길드 2차 순회", ch:"설문 길드"}
+    {h:17, m:30, days:null, name:"왜그래 3편 자동 제작·업로드", ch:"왜그래? 1분잡학"},
+    {h:18, m:30, days:null, name:"설문 길드 2차 순회", ch:"설문 길드"},
+    {h:20, m:0,  days:null, name:"데일리 해외축구 분석", ch:"데일리 축구 퀘스트"}
   ];
 
   function nextOcc(h, m, days, from){
@@ -1051,6 +1912,8 @@
     var now = new Date();
     var clock = document.getElementById("clock");
     if (clock) clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
+    var wallT = document.getElementById("wallTime");
+    if (wallT) wallT.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
     var cd = document.getElementById("cd");
     if (cd && target){
       var left = target - now;
@@ -1067,7 +1930,7 @@
 })();
 </script>
 <script>
-/* 크롬 단독 웹페이지 보정 — 피클 앱에서만 동작하는 prompt: 링크를 안내 토스트로 바꿉니다. */
+/* 크롬·Vercel 단독판 — 피클 앱에서만 동작하는 prompt: 링크를 안내 토스트로 바꿉니다. */
 (function(){
   "use strict";
   var toast = null, hide = null;
@@ -1094,7 +1957,7 @@
     if (!a) return;
     e.preventDefault();
     e.stopPropagation();
-    show('<div>이 버튼은 <b>피클 앱</b>에서 동작해요.<br>앱의 콘텐츠 공장 대시보드를 열어 같은 버튼을 눌러 주세요.</div>');
+    show('<div>이 버튼은 <b>피클 앱</b>에서 동작해요.<br>앱의 <b>최세빈 컴퍼니</b> 탭을 열어 같은 버튼을 눌러 주세요.</div>');
   }, true);
 })();
 </script>
